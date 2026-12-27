@@ -30,7 +30,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@uiw/react-md-editor": "^4.1.6",
-    "framer-motion": "^14.7.1",
+    "framer-motion": "^15.0.3",
     "geoip-lite": "^2.0.3",
     "hls.js": "^1.7.3",
     "html2canvas": "^1.4.1",
