@@ -5,6 +5,9 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const media = JSON.parse(
+  readFileSync(new URL('../src/data/media.json', import.meta.url), 'utf8'),
+);
 const SITE = 'https://docs.cosmiclms.app';
 const root = fileURLToPath(new URL('../src/content/docs/', import.meta.url));
 const out = process.argv[2] ?? fileURLToPath(new URL('../dist/', import.meta.url));
@@ -26,6 +29,24 @@ function walk(dir) {
   });
 }
 
+// Screenshots, clips and schemes are components. Here they become plain text.
+function describe(kind, name) {
+  const item = media[`${kind.toLowerCase()}s`]?.[name];
+  if (!item) throw new Error(`Unknown media: <${kind} name="${name}" />`);
+  if (kind === 'Flow') return `> ${item.en}`;
+  const lines =
+    kind === 'Clip'
+      ? [`Video: ${item.caption.en}`, ...item.steps.en]
+      : [`Screenshot: ${item.alt.en}.`, ...item.pins.map((pin) => pin.text.en)];
+  return lines.map((line, i) => (i ? `> ${i}. ${line}` : `> ${line}\n>`)).join('\n');
+}
+
+function plain(body) {
+  return body
+    .replace(/^import .* from '.*';\n/gm, '')
+    .replace(/^<(Clip|Shot|Flow) name="([\w-]+)".*\/>$/gm, (_, kind, name) => describe(kind, name));
+}
+
 function readPage(file) {
   const text = readFileSync(file, 'utf8');
   const [, front, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text) ?? [];
@@ -39,7 +60,7 @@ function readPage(file) {
     order: Number(/^\s+order:\s*(\d+)/m.exec(front)?.[1] ?? 999),
     url: `${SITE}/${slug}/`,
     // Absolute links keep working when the text is read outside the site.
-    body: body.trim().replaceAll('](/', `](${SITE}/`),
+    body: plain(body).trim().replaceAll('](/', `](${SITE}/`),
   };
 }
 

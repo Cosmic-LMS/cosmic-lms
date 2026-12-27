@@ -1,0 +1,61 @@
+---
+// Tabs with clips for the front page. When a clip ends, the next tab opens.
+import Clip from './Clip.astro';
+import { clips, langOf, ui, type ClipName } from './media';
+
+interface Props {
+  names: ClipName[];
+}
+const { names } = Astro.props;
+const lang = langOf(Astro.locals.starlightRoute.locale);
+---
+
+<cosmic-tour class="cm-tour not-content">
+  <div role="tablist" aria-label={ui[lang].tour}>
+    {
+      names.map((name, i) => (
+        <button type="button" role="tab" id={`tour-${name}`} aria-controls={`tour-panel-${name}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          {clips[name].title[lang]}
+        </button>
+      ))
+    }
+  </div>
+  {
+    names.map((name, i) => (
+      <div role="tabpanel" id={`tour-panel-${name}`} aria-labelledby={`tour-${name}`} hidden={i !== 0}>
+        <Clip name={name} compact once />
+      </div>
+    ))
+  }
+</cosmic-tour>
+
+<script>
+  class CosmicTour extends HTMLElement {
+    connectedCallback() {
+      const tabs = [...this.querySelectorAll<HTMLElement>('[role=tab]')];
+      const panels = [...this.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+      const open = (i: number) => {
+        const at = (i + tabs.length) % tabs.length;
+        tabs.forEach((tab, n) => {
+          tab.setAttribute('aria-selected', String(n === at));
+          tab.tabIndex = n === at ? 0 : -1;
+        });
+        panels.forEach((panel, n) => (panel.hidden = n !== at));
+        const video = panels[at]!.querySelector('video')!;
+        if (video.readyState) video.currentTime = 0;
+        return tabs[at]!;
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => open(i));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight') open(i + 1).focus();
+          else if (event.key === 'ArrowLeft') open(i - 1).focus();
+          else return;
+          event.preventDefault();
+        });
+        panels[i]!.querySelector('video')!.addEventListener('ended', () => open(i + 1));
+      });
+    }
+  }
+  customElements.define('cosmic-tour', CosmicTour);
+</script>

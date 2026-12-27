@@ -1,0 +1,150 @@
+---
+// A short silent video with steps: <Clip name="review" />
+// `compact` shows only the current step in one line, for pages whose text
+// already lists the same steps.
+import { clips, image, langOf, ui, video, type ClipName } from './media';
+
+interface Props {
+  name: ClipName;
+  compact?: boolean;
+  once?: boolean;
+}
+const { name, compact = false, once = false } = Astro.props;
+const lang = langOf(Astro.locals.starlightRoute.locale);
+const clip = clips[name];
+const t = ui[lang];
+const poster = image(lang, name);
+const { start, length } = clip.time[lang];
+---
+
+<figure class="cm not-content">
+  <cosmic-clip class="cm-stage" data-start={start.join(' ')} data-play={t.play} data-pause={t.pause}>
+    <div class="cm-window">
+      <div class="cm-bar"><i></i><i></i><i></i><span>{clip.bar[lang]}</span></div>
+      <div class="cm-screen">
+        <video
+          poster={poster.src}
+          width={poster.width}
+          height={poster.height}
+          aria-label={clip.caption[lang]}
+          loop={!once}
+          muted
+          playsinline
+          controls
+          preload="none"
+        >
+          <source src={video(lang, name, 'webm')} type="video/webm" />
+          <source src={video(lang, name, 'mp4')} type="video/mp4" />
+        </video>
+        <button type="button" class="cm-big" tabindex="-1" aria-hidden="true"></button>
+      </div>
+      <div class="cm-controls">
+        <button type="button" class="cm-play" aria-label={t.play}></button>
+        <div class="cm-track">
+          {start.map((s, i) => <b style={`flex:${((start[i + 1] ?? length) - s).toFixed(2)}`}><u></u></b>)}
+        </div>
+        <button type="button" class="cm-full" aria-label={t.full} title={t.full}></button>
+      </div>
+    </div>
+    {
+      compact && (
+        <p class="cm-now" aria-hidden="true">
+          {clip.steps[lang].map((step, i) => <span class:list={[i === 0 && 'is-on']}><em>{i + 1}</em>{step}</span>)}
+        </p>
+      )
+    }
+  </cosmic-clip>
+  <figcaption>
+    <p class="cm-caption">{clip.caption[lang]}</p>
+    {
+      !compact && (
+        <ol class="cm-notes cm-steps" aria-label={t.steps}>
+          {clip.steps[lang].map((step) => <li><button type="button">{step}</button></li>)}
+        </ol>
+      )
+    }
+  </figcaption>
+</figure>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  class CosmicClip extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector('video')!;
+      const play = this.querySelector<HTMLButtonElement>('.cm-play')!;
+      const start = this.dataset.start!.split(' ').map(Number);
+      const bars = this.querySelectorAll<HTMLElement>('.cm-track u');
+      const now = this.querySelectorAll('.cm-now span');
+      const steps = this.closest('figure')!.querySelectorAll<HTMLElement>('.cm-steps li');
+      let stopped = still.matches; // The reader pressed pause, or asked for less motion.
+      let step = -1;
+      let frame = 0;
+
+      video.controls = false;
+      video.muted = true;
+      this.classList.add('is-ready');
+
+      const draw = () => {
+        const time = video.currentTime;
+        const end = video.duration || Infinity;
+        const at = Math.max(0, start.findLastIndex((s) => time >= s - 0.05));
+        bars.forEach((bar, i) => {
+          const from = start[i] ?? 0;
+          const part = (time - from) / ((start[i + 1] ?? end) - from);
+          bar.style.transform = `scaleX(${Math.min(1, Math.max(0, part))})`;
+        });
+        if (at === step) return;
+        step = at;
+        now.forEach((el, i) => el.classList.toggle('is-on', i === at));
+        steps.forEach((el, i) => el.classList.toggle('is-on', i === at));
+      };
+      const tick = () => {
+        draw();
+        frame = video.paused ? 0 : requestAnimationFrame(tick);
+      };
+      const state = () => {
+        this.classList.toggle('is-playing', !video.paused);
+        play.setAttribute('aria-label', (video.paused ? this.dataset.play : this.dataset.pause)!);
+        if (!video.paused && !frame) tick();
+      };
+      // A browser may refuse to start the video (battery saver): the button stays.
+      const run = () => void video.play().catch(() => {});
+      const toggle = () => {
+        stopped = !video.paused;
+        if (stopped) video.pause();
+        else run();
+      };
+
+      video.addEventListener('play', state);
+      video.addEventListener('pause', state);
+      video.addEventListener('seeked', draw);
+      video.addEventListener('click', toggle);
+      play.addEventListener('click', toggle);
+      this.querySelector('.cm-big')!.addEventListener('click', toggle);
+      steps.forEach((el, i) =>
+        el.firstElementChild!.addEventListener('click', () => {
+          stopped = false;
+          const go = () => (video.currentTime = start[i]! + 0.02);
+          if (video.readyState) go();
+          else video.addEventListener('loadedmetadata', go, { once: true });
+          run();
+        }),
+      );
+      this.querySelector('.cm-full')!.addEventListener('click', () => {
+        const ios = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+        if (video.requestFullscreen) void video.requestFullscreen();
+        else ios.webkitEnterFullscreen?.();
+      });
+
+      new IntersectionObserver(
+        ([entry]) => {
+          if (!entry!.isIntersecting) video.pause();
+          else if (!stopped) run();
+        },
+        { threshold: 0.35 },
+      ).observe(this);
+    }
+  }
+  customElements.define('cosmic-clip', CosmicClip);
+</script>

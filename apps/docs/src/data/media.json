@@ -1,0 +1,874 @@
+{
+  "ui": {
+    "en": {
+      "play": "Play",
+      "pause": "Pause",
+      "full": "Full screen",
+      "enlarge": "Enlarge the screenshot",
+      "close": "Close",
+      "steps": "Steps in the video",
+      "tour": "Product tour",
+      "replay": "Stop or resume the animation"
+    },
+    "ru": {
+      "play": "Воспроизвести",
+      "pause": "Пауза",
+      "full": "На весь экран",
+      "enlarge": "Увеличить скриншот",
+      "close": "Закрыть",
+      "steps": "Шаги в ролике",
+      "tour": "Обзор продукта",
+      "replay": "Остановить или продолжить анимацию"
+    }
+  },
+  "clips": {
+    "course-tree": {
+      "bar": {
+        "en": "Teaching → Course Editor",
+        "ru": "Преподавание → Редактор курсов"
+      },
+      "title": {
+        "en": "Find a lesson",
+        "ru": "Найти урок"
+      },
+      "caption": {
+        "en": "From the profession to the lesson editor in the Course Editor.",
+        "ru": "От профессии до редактора урока в редакторе курсов."
+      },
+      "steps": {
+        "en": [
+          "Click a profession to see its courses",
+          "Click the course to see its sections",
+          "Click a section to see its lessons",
+          "Press Edit Content in the lesson row: the lesson editor opens"
+        ],
+        "ru": [
+          "Нажмите на профессию, чтобы увидеть её курсы",
+          "Нажмите на курс, чтобы увидеть его разделы",
+          "Нажмите на раздел, чтобы увидеть уроки",
+          "В строке урока нажмите «Редактировать контент»: откроется редактор урока"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            3.13,
+            5.27,
+            7.73
+          ],
+          "length": 11.73
+        },
+        "ru": {
+          "start": [
+            0.0,
+            3.13,
+            5.27,
+            7.73
+          ],
+          "length": 11.73
+        }
+      }
+    },
+    "add-test": {
+      "bar": {
+        "en": "Course Editor → Lesson",
+        "ru": "Редактор курсов → Урок"
+      },
+      "title": {
+        "en": "Add a test",
+        "ru": "Добавить тест"
+      },
+      "caption": {
+        "en": "Adding a test with one question to a lesson.",
+        "ru": "Добавляем в урок тест с одним вопросом."
+      },
+      "steps": {
+        "en": [
+          "Press + where the new block should go",
+          "Choose Test",
+          "Write the question",
+          "Mark the correct answer",
+          "Press Save at the top of the page"
+        ],
+        "ru": [
+          "Нажмите + там, где нужен новый блок",
+          "Выберите «Тест»",
+          "Напишите вопрос",
+          "Отметьте правильный ответ",
+          "Нажмите «Сохранить» вверху страницы"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            3.47,
+            5.4,
+            7.97,
+            10.23
+          ],
+          "length": 14.67
+        },
+        "ru": {
+          "start": [
+            0.0,
+            3.47,
+            5.4,
+            7.93,
+            10.2
+          ],
+          "length": 14.63
+        }
+      }
+    },
+    "quiz": {
+      "bar": {
+        "en": "Lesson",
+        "ru": "Урок"
+      },
+      "title": {
+        "en": "Take a test",
+        "ru": "Пройти тест"
+      },
+      "caption": {
+        "en": "How a student takes a test: a mistake, the explanation and another try.",
+        "ru": "Как тест проходит студент: ошибка, объяснение и новая попытка."
+      },
+      "steps": {
+        "en": [
+          "Choose an answer and press Submit Answer",
+          "Read why it is wrong and press Try Again",
+          "Answer again: the test is passed"
+        ],
+        "ru": [
+          "Выберите ответ и нажмите «Ответить»",
+          "Прочитайте, в чём ошибка, и попробуйте снова",
+          "Ответьте ещё раз: тест пройден"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            3.4,
+            7.03
+          ],
+          "length": 12.5
+        },
+        "ru": {
+          "start": [
+            0.0,
+            3.4,
+            7.03
+          ],
+          "length": 12.5
+        }
+      }
+    },
+    "sql-task": {
+      "bar": {
+        "en": "Lesson",
+        "ru": "Урок"
+      },
+      "title": {
+        "en": "Solve an SQL task",
+        "ru": "Решить SQL-задачу"
+      },
+      "caption": {
+        "en": "A student writes a query and sees the result right in the lesson.",
+        "ru": "Студент пишет запрос и видит результат прямо в уроке."
+      },
+      "steps": {
+        "en": [
+          "Read the task",
+          "Write the query",
+          "Press Run Query and look at the result"
+        ],
+        "ru": [
+          "Прочитайте задание",
+          "Напишите запрос",
+          "Нажмите «Выполнить» и посмотрите результат"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            1.37,
+            4.93
+          ],
+          "length": 9.53
+        },
+        "ru": {
+          "start": [
+            0.0,
+            1.37,
+            4.93
+          ],
+          "length": 9.5
+        }
+      }
+    },
+    "review": {
+      "bar": {
+        "en": "Teaching → Review Assignments",
+        "ru": "Преподавание → Проверка работ"
+      },
+      "title": {
+        "en": "Review homework",
+        "ru": "Проверить работу"
+      },
+      "caption": {
+        "en": "One work from the queue to the result.",
+        "ru": "Одна работа от очереди до результата."
+      },
+      "steps": {
+        "en": [
+          "Open a work that is waiting for review",
+          "Press Take to work",
+          "Mark each criterion",
+          "Write a comment for the student",
+          "Press Pass work: the student gets the result"
+        ],
+        "ru": [
+          "Откройте работу, которая ждёт проверки",
+          "Нажмите «Взять в работу»",
+          "Отметьте каждый критерий",
+          "Напишите комментарий студенту",
+          "Нажмите «Зачесть работу»: студент получит результат"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            3.03,
+            6.03,
+            9.73,
+            13.3
+          ],
+          "length": 17.1
+        },
+        "ru": {
+          "start": [
+            0.0,
+            3.03,
+            6.03,
+            9.73,
+            13.47
+          ],
+          "length": 17.27
+        }
+      }
+    },
+    "enroll": {
+      "bar": {
+        "en": "Teaching → Student Management",
+        "ru": "Преподавание → Управление студентами"
+      },
+      "title": {
+        "en": "Enroll students",
+        "ru": "Записать на курс"
+      },
+      "caption": {
+        "en": "Enrolling two students on a course.",
+        "ru": "Записываем двух студентов на курс."
+      },
+      "steps": {
+        "en": [
+          "Tick the students",
+          "Press Enroll to courses",
+          "Tick the course",
+          "Confirm"
+        ],
+        "ru": [
+          "Отметьте студентов",
+          "Нажмите «Записать на курсы»",
+          "Отметьте курс",
+          "Подтвердите"
+        ]
+      },
+      "time": {
+        "en": {
+          "start": [
+            0.0,
+            3.47,
+            5.9,
+            7.63
+          ],
+          "length": 11.07
+        },
+        "ru": {
+          "start": [
+            0.0,
+            3.47,
+            5.93,
+            7.7
+          ],
+          "length": 11.13
+        }
+      }
+    }
+  },
+  "shots": {
+    "dash": {
+      "bar": {
+        "en": "Dashboard",
+        "ru": "Главная"
+      },
+      "alt": {
+        "en": "Student dashboard with the current course, overall progress and the list of courses",
+        "ru": "Главная страница студента: текущий курс, общий прогресс и список курсов"
+      },
+      "caption": {
+        "en": "What a student sees after signing in.",
+        "ru": "Что видит студент после входа."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              44.6,
+              54
+            ],
+            "ru": [
+              42.6,
+              54
+            ]
+          },
+          "text": {
+            "en": "**Resume Learning** opens the lesson where the student stopped",
+            "ru": "**Продолжить** открывает урок, на котором студент остановился"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              97.6,
+              21.8
+            ],
+            "ru": [
+              97.6,
+              21.8
+            ]
+          },
+          "text": {
+            "en": "Progress across all lessons the student has access to",
+            "ru": "Прогресс по всем доступным урокам"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              35.6,
+              66
+            ],
+            "ru": [
+              35,
+              66
+            ]
+          },
+          "text": {
+            "en": "Courses the student is enrolled in",
+            "ru": "Курсы, на которые записан студент"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              15.6,
+              23.4
+            ],
+            "ru": [
+              14,
+              25.9
+            ]
+          },
+          "text": {
+            "en": "**Explore Library** lists every course of the school",
+            "ru": "**Библиотека**: все курсы школы"
+          }
+        }
+      ]
+    },
+    "lesson": {
+      "bar": {
+        "en": "Lesson",
+        "ru": "Урок"
+      },
+      "alt": {
+        "en": "Lesson page with text, a video and the course outline on the right",
+        "ru": "Страница урока: текст, видео и содержание курса справа"
+      },
+      "caption": {
+        "en": "A lesson through the eyes of a student.",
+        "ru": "Урок глазами студента."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              71.3,
+              27.6
+            ],
+            "ru": [
+              71.3,
+              27.6
+            ]
+          },
+          "text": {
+            "en": "Content blocks go one after another: text, video, tests, tasks",
+            "ru": "Блоки урока идут друг за другом: текст, видео, тесты, задачи"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              61,
+              65
+            ],
+            "ru": [
+              61,
+              65
+            ]
+          },
+          "text": {
+            "en": "The video plays inside the lesson",
+            "ru": "Видео играет прямо в уроке"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              97.6,
+              13.7
+            ],
+            "ru": [
+              97.6,
+              13.7
+            ]
+          },
+          "text": {
+            "en": "Course outline with the student's progress",
+            "ru": "Содержание курса и прогресс студента"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              76,
+              3.4
+            ],
+            "ru": [
+              76,
+              3.4
+            ]
+          },
+          "text": {
+            "en": "**Drive**: the activity score and the streak of days",
+            "ru": "**Драйв**: очки активности и серия дней"
+          }
+        }
+      ]
+    },
+    "analytics": {
+      "bar": {
+        "en": "Administration → School Analytics",
+        "ru": "Администрирование → Аналитика школы"
+      },
+      "alt": {
+        "en": "School analytics page: overview, trends, student segments and students stuck on a course",
+        "ru": "Аналитика школы: сводка, тренды, сегменты студентов и застрявшие на курсе"
+      },
+      "caption": {
+        "en": "School analytics on demo data.",
+        "ru": "Аналитика школы на демонстрационных данных."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              94.4,
+              18.2
+            ],
+            "ru": [
+              94.4,
+              18.2
+            ]
+          },
+          "text": {
+            "en": "**Overview**: students, enrollments and the completion rate",
+            "ru": "**Сводка**: студенты, записи на курсы и процент завершения"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              94.4,
+              39
+            ],
+            "ru": [
+              94.4,
+              39
+            ]
+          },
+          "text": {
+            "en": "**Trends** over the last 30 days",
+            "ru": "**Тренды** за последние 30 дней"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              48.2,
+              56.8
+            ],
+            "ru": [
+              48.2,
+              56.8
+            ]
+          },
+          "text": {
+            "en": "**Student segments** show who is slowing down",
+            "ru": "**Сегменты студентов**: видно, кто снизил активность"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              94.4,
+              56.8
+            ],
+            "ru": [
+              94.4,
+              56.8
+            ]
+          },
+          "text": {
+            "en": "**Stuck on a course**: whom to write to first",
+            "ru": "**Застряли на курсе**: кому стоит написать в первую очередь"
+          }
+        }
+      ]
+    },
+    "billing": {
+      "bar": {
+        "en": "Administration → Billing & Usage",
+        "ru": "Администрирование → Биллинг"
+      },
+      "alt": {
+        "en": "Billing page with the Free, Indie and Pro plans and resource usage",
+        "ru": "Страница биллинга: тарифы Free, Indie и Pro и использование ресурсов"
+      },
+      "caption": {
+        "en": "Plans and usage of a demo school.",
+        "ru": "Тарифы и расход демо-школы."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              85.3,
+              16.6
+            ],
+            "ru": [
+              85.3,
+              16.6
+            ]
+          },
+          "text": {
+            "en": "The plan the school is on now",
+            "ru": "Текущий тариф школы"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              32.4,
+              53.1
+            ],
+            "ru": [
+              34.4,
+              53.1
+            ]
+          },
+          "text": {
+            "en": "**Manage subscription** opens your account at the payment partner",
+            "ru": "**Управление подпиской** открывает ваш кабинет у платёжного партнёра"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              85.3,
+              59.8
+            ],
+            "ru": [
+              85.3,
+              59.8
+            ]
+          },
+          "text": {
+            "en": "**Resource Usage**: how much storage and bandwidth is used",
+            "ru": "**Использование ресурсов**: сколько хранилища и трафика израсходовано"
+          }
+        }
+      ]
+    },
+    "settings": {
+      "bar": {
+        "en": "Administration → School Settings",
+        "ru": "Администрирование → Настройки школы"
+      },
+      "alt": {
+        "en": "School settings, General tab: name, tagline, school ID, timezone and public registration",
+        "ru": "Настройки школы, вкладка «Общие»: название, слоган, ID школы, часовой пояс и публичная регистрация"
+      },
+      "caption": {
+        "en": "The General tab of the school settings.",
+        "ru": "Вкладка «Общие» в настройках школы."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              85.3,
+              15
+            ],
+            "ru": [
+              85.3,
+              12.2
+            ]
+          },
+          "text": {
+            "en": "Tabs with the other settings",
+            "ru": "Вкладки с остальными настройками"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              74.6,
+              24.2
+            ],
+            "ru": [
+              74.6,
+              26.6
+            ]
+          },
+          "text": {
+            "en": "School name. The square button on the right switches to a logo",
+            "ru": "Название школы. Квадратная кнопка справа переключает на логотип"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              85.3,
+              39.8
+            ],
+            "ru": [
+              85.3,
+              42.1
+            ]
+          },
+          "text": {
+            "en": "**School ID**: students type it when they register",
+            "ru": "**ID школы**: его вводят студенты при регистрации"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              85.3,
+              69
+            ],
+            "ru": [
+              85.3,
+              71.3
+            ]
+          },
+          "text": {
+            "en": "**Public registration** shows or hides the registration button on the sign-in page",
+            "ru": "**Публичная регистрация** показывает или скрывает кнопку регистрации на странице входа"
+          }
+        }
+      ]
+    },
+    "career": {
+      "bar": {
+        "en": "Career Path",
+        "ru": "Карьерный путь"
+      },
+      "alt": {
+        "en": "Career path map: lessons as circles joined by lines, grouped by section",
+        "ru": "Карта карьерного пути: уроки в виде кругов, соединённых линиями, по разделам"
+      },
+      "caption": {
+        "en": "The career path of the profession “Data analyst” in the demo.",
+        "ru": "Карьерный путь профессии «Аналитик данных» в демо."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              32.2,
+              22
+            ],
+            "ru": [
+              32.2,
+              22
+            ]
+          },
+          "text": {
+            "en": "Completed lessons",
+            "ru": "Пройденные уроки"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              65,
+              22
+            ],
+            "ru": [
+              65,
+              22
+            ]
+          },
+          "text": {
+            "en": "The lesson the student is taking now",
+            "ru": "Урок, который студент проходит сейчас"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              65,
+              47.4
+            ],
+            "ru": [
+              65,
+              47.4
+            ]
+          },
+          "text": {
+            "en": "Lessons ahead",
+            "ru": "Уроки впереди"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              80,
+              5.8
+            ],
+            "ru": [
+              80,
+              5.8
+            ]
+          },
+          "text": {
+            "en": "Zoom and full screen",
+            "ru": "Масштаб и полный экран"
+          }
+        }
+      ]
+    },
+    "add-block": {
+      "bar": {
+        "en": "Course Editor → Lesson",
+        "ru": "Редактор курсов → Урок"
+      },
+      "alt": {
+        "en": "Lesson editor with the menu of block types open",
+        "ru": "Редактор урока с открытым меню типов блоков"
+      },
+      "caption": {
+        "en": "The menu of blocks in the lesson editor.",
+        "ru": "Меню блоков в редакторе урока."
+      },
+      "pins": [
+        {
+          "at": {
+            "en": [
+              35.2,
+              55.8
+            ],
+            "ru": [
+              35.2,
+              55.8
+            ]
+          },
+          "text": {
+            "en": "**+** between blocks adds a new one in that place",
+            "ru": "**+** между блоками добавляет новый именно в это место"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              46.6,
+              62
+            ],
+            "ru": [
+              46.6,
+              62
+            ]
+          },
+          "text": {
+            "en": "Insert a **shared block** from another lesson",
+            "ru": "Вставить **общий блок** из другого урока"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              46.6,
+              71
+            ],
+            "ru": [
+              46.6,
+              71
+            ]
+          },
+          "text": {
+            "en": "Block types, grouped by purpose",
+            "ru": "Типы блоков, сгруппированные по назначению"
+          }
+        },
+        {
+          "at": {
+            "en": [
+              3.4,
+              15.3
+            ],
+            "ru": [
+              3.4,
+              15.3
+            ]
+          },
+          "text": {
+            "en": "Drag a block by this handle to move it",
+            "ru": "За эту ручку блок можно перетащить"
+          }
+        }
+      ]
+    }
+  },
+  "flows": {
+    "hierarchy": {
+      "en": "Animation: a profession contains courses, a course contains sections, a section contains lessons, a lesson contains content blocks.",
+      "ru": "Анимация: в профессии лежат курсы, в курсе разделы, в разделе уроки, в уроке контент-блоки."
+    },
+    "homework": {
+      "en": "Animation: a work waits for review, a reviewer takes it, and it is either passed or sent to rework. After rework the student submits it again.",
+      "ru": "Анимация: работа ждёт проверки, ревьюер берёт её, затем она зачтена или уходит на доработку. После доработки студент отправляет её снова."
+    },
+    "access": {
+      "en": "Interactive scheme: a student opens a lesson when the course, the section and the lesson are active and the course is public or the student is enrolled.",
+      "ru": "Интерактивная схема: студент откроет урок, если курс, раздел и урок активны, а курс публичный или студент на него записан."
+    }
+  }
+}

@@ -36,7 +36,7 @@ export default defineConfig({
         }),
       ],
       lastUpdated: false,
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/custom.css', './src/styles/media.css'],
       sidebar: [
         {
           label: 'Getting started',

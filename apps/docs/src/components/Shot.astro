@@ -1,0 +1,71 @@
+---
+// A framed screenshot with numbered notes: <Shot name="dash" />
+import { image, langOf, rich, shots, ui, type ShotName } from './media';
+
+interface Props {
+  name: ShotName;
+}
+const lang = langOf(Astro.locals.starlightRoute.locale);
+const shot = shots[Astro.props.name];
+const img = image(lang, Astro.props.name);
+---
+
+<figure class="cm not-content">
+  <cosmic-shot class="cm-stage">
+    <div class="cm-window">
+      <div class="cm-bar"><i></i><i></i><i></i><span>{shot.bar[lang]}</span></div>
+      <div class="cm-screen">
+        <img src={img.src} width={img.width} height={img.height} alt={shot.alt[lang]} loading="lazy" decoding="async" />
+        {
+          shot.pins.map((pin, i) => (
+            <span class="cm-pin" data-pin={i} style={`left:${pin.at[lang][0]}%;top:${pin.at[lang][1]}%;--i:${i}`} aria-hidden="true">
+              {i + 1}
+            </span>
+          ))
+        }
+        <button type="button" class="cm-zoom" aria-label={ui[lang].enlarge} title={ui[lang].enlarge}></button>
+      </div>
+    </div>
+    <dialog class="cm-dialog" aria-label={shot.alt[lang]}>
+      <button type="button" class="cm-close" aria-label={ui[lang].close}>×</button>
+    </dialog>
+  </cosmic-shot>
+  <figcaption>
+    <p class="cm-caption">{shot.caption[lang]}</p>
+    <ol class="cm-notes">
+      {shot.pins.map((pin, i) => <li data-note={i}><span set:html={rich(pin.text[lang])} /></li>)}
+    </ol>
+  </figcaption>
+</figure>
+
+<script>
+  class CosmicShot extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const screen = this.querySelector<HTMLElement>('.cm-screen')!;
+      this.querySelector('.cm-zoom')!.addEventListener('click', () => {
+        if (!dialog.querySelector('.cm-screen')) {
+          const copy = screen.cloneNode(true) as HTMLElement;
+          copy.querySelector('.cm-zoom')?.remove();
+          dialog.append(copy);
+        }
+        dialog.showModal();
+      });
+      dialog.addEventListener('click', () => dialog.close());
+
+      const figure = this.closest('figure')!;
+      const pins = this.querySelectorAll<HTMLElement>('.cm-window .cm-pin');
+      const notes = figure.querySelectorAll<HTMLElement>('[data-note]');
+      // Pointing at a note enlarges its number on the picture.
+      notes.forEach((note, i) => {
+        const mark = (on: boolean) => {
+          pins[i]?.classList.toggle('is-on', on);
+          note.classList.toggle('is-on', on);
+        };
+        note.addEventListener('pointerenter', () => mark(true));
+        note.addEventListener('pointerleave', () => mark(false));
+      });
+    }
+  }
+  customElements.define('cosmic-shot', CosmicShot);
+</script>

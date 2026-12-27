@@ -1,0 +1,232 @@
+---
+// Small animated schemes drawn with HTML and CSS:
+// <Flow name="hierarchy" />, <Flow name="homework" />, <Flow name="access" />
+import { flows, langOf, ui, type FlowName } from './media';
+
+interface Props {
+  name: FlowName;
+}
+const { name } = Astro.props;
+const lang = langOf(Astro.locals.starlightRoute.locale);
+const ru = lang === 'ru';
+
+const levels = ru
+  ? [
+      ['Профессия', 'Аналитик данных'],
+      ['Курс', 'SQL для аналитиков'],
+      ['Раздел', 'Запросы через SELECT'],
+      ['Урок', 'Первый SELECT'],
+    ]
+  : [
+      ['Profession', 'Data analyst'],
+      ['Course', 'SQL for analysts'],
+      ['Section', 'Asking questions with SELECT'],
+      ['Lesson', 'Your first SELECT'],
+    ];
+const blocks = ru ? ['Текст', 'Видео', 'Тест', 'SQL Задача'] : ['Text', 'Video', 'Test', 'SQL Task'];
+
+const states = ru
+  ? { wait: 'Ожидает проверки', review: 'На проверке', pass: 'Зачтено', rework: 'На доработке' }
+  : { wait: 'Waiting for review', review: 'On review', pass: 'Passed', rework: 'Rework' };
+// One pass through the scheme: state, attempt, what happens.
+const story: [keyof typeof states, number, string][] = ru
+  ? [
+      ['wait', 1, 'Студент отправил работу. Пока её не взяли, ответ можно исправить.'],
+      ['review', 1, 'Ревьюер взял работу и отмечает критерии.'],
+      ['rework', 1, 'Балл ниже порога. Студент читает комментарий и исправляет.'],
+      ['wait', 2, 'Студент отправил работу ещё раз.'],
+      ['review', 2, 'Ревьюер проверяет новую версию.'],
+      ['pass', 2, 'Балл достиг порога. Работа зачтена.'],
+    ]
+  : [
+      ['wait', 1, 'The student submitted a work. Until someone takes it, the answer can be edited.'],
+      ['review', 1, 'A reviewer took the work and marks the criteria.'],
+      ['rework', 1, 'The score is below the threshold. The student reads the comment and fixes the work.'],
+      ['wait', 2, 'The student submitted the work again.'],
+      ['review', 2, 'The reviewer checks the new version.'],
+      ['pass', 2, 'The score reached the threshold. The work is passed.'],
+    ];
+
+const access = ru
+  ? {
+      on: 'Активен',
+      items: ['Курс', 'Раздел', 'Урок'],
+      either: 'и хотя бы одно из двух',
+      ways: ['Курс публичный', 'Студент записан на курс'],
+      sees: 'Студент видит',
+      lesson: 'Первый SELECT',
+      open: 'Урок открыт',
+      closed: 'Урок недоступен',
+      hint: 'Нажимайте на переключатели',
+    }
+  : {
+      on: 'Active',
+      items: ['Course', 'Section', 'Lesson'],
+      either: 'and at least one of these',
+      ways: ['The course is public', 'The student is enrolled'],
+      sees: 'The student sees',
+      lesson: 'Your first SELECT',
+      open: 'The lesson is open',
+      closed: 'The lesson is not available',
+      hint: 'Try the switches',
+    };
+---
+
+<figure class="cm not-content">
+  <cosmic-flow class="cm-stage" data-flow={name} data-steps={name === 'hierarchy' ? 5 : story.length}>
+    <div class="cm-panel">
+      {
+        name === 'hierarchy' && (
+          <div class="fl-tree" role="img" aria-label={flows[name][lang]}>
+            {levels.map(([kind, title], i) => (
+              <div class="fl-level" data-at={i} style={`--d:${i}`}>
+                <span>{kind}</span>
+                <b>{title}</b>
+              </div>
+            ))}
+            <div class="fl-level fl-blocks" data-at={4} style="--d:4">
+              <span>{ru ? 'Блоки' : 'Blocks'}</span>
+              {blocks.map((block, i) => (
+                <b style={`--n:${i}`}>{block}</b>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        name === 'homework' && (
+          <div class="fl-work" role="img" aria-label={flows[name][lang]}>
+            <div class="fl-map">
+              {Object.entries(states).map(([key, label]) => (
+                <div class={`fl-node fl-${key}`} data-state={key}>{label}</div>
+              ))}
+              <i class="fl-line fl-a" />
+              <i class="fl-line fl-b" />
+              <i class="fl-line fl-c" />
+              <i class="fl-line fl-d" />
+            </div>
+            <div class="fl-story">
+              {story.map(([state, attempt, text]) => (
+                <p data-story={state}>
+                  <em>{ru ? `Попытка ${attempt}` : `Attempt ${attempt}`}</em>
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        name === 'access' && (
+          <div class="fl-access" role="group" aria-label={flows[name][lang]}>
+            <div class="fl-switches">
+              {access.items.map((item) => (
+                <label>
+                  <input type="checkbox" role="switch" checked data-all />
+                  <span>
+                    {item}: <b>{access.on}</b>
+                  </span>
+                </label>
+              ))}
+              <p>{access.either}</p>
+              {access.ways.map((way, i) => (
+                <label>
+                  <input type="checkbox" role="switch" checked={i === 1} data-any />
+                  <span>{way}</span>
+                </label>
+              ))}
+            </div>
+            <div class="fl-result is-open">
+              <small>{access.sees}</small>
+              <div class="fl-card">
+                <i />
+                <b>{access.lesson}</b>
+                <span class="fl-open">{access.open}</span>
+                <span class="fl-closed">{access.closed}</span>
+              </div>
+              <small>{access.hint}</small>
+            </div>
+          </div>
+        )
+      }
+      {
+        name !== 'access' && (
+          <button type="button" class="cm-play fl-play" aria-label={ui[lang].replay} title={ui[lang].replay} />
+        )
+      }
+    </div>
+  </cosmic-flow>
+</figure>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  class CosmicFlow extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.flow === 'access') this.access();
+      else this.story();
+    }
+
+    access() {
+      const inputs = [...this.querySelectorAll<HTMLInputElement>('input')];
+      const result = this.querySelector('.fl-result')!;
+      const update = () => {
+        const all = inputs.filter((el) => 'all' in el.dataset).every((el) => el.checked);
+        const any = inputs.filter((el) => 'any' in el.dataset).some((el) => el.checked);
+        result.classList.toggle('is-open', all && any);
+      };
+      this.addEventListener('change', update);
+      update();
+    }
+
+    story() {
+      const total = Number(this.dataset.steps);
+      const pace = this.dataset.flow === 'homework' ? 2800 : 1000;
+      let step = 0;
+      let timer = 0;
+      let visible = false;
+      let stopped = still.matches;
+
+      const show = () => {
+        this.dataset.step = String(step);
+        this.querySelectorAll<HTMLElement>('[data-at]').forEach((el) =>
+          el.classList.toggle('is-on', Number(el.dataset.at) <= step),
+        );
+        const lines = this.querySelectorAll<HTMLElement>('[data-story]');
+        lines.forEach((el, i) => el.classList.toggle('is-on', i === step));
+        const state = lines[step]?.dataset.story;
+        this.querySelectorAll<HTMLElement>('[data-state]').forEach((el) =>
+          el.classList.toggle('is-on', el.dataset.state === state),
+        );
+      };
+      const next = () => {
+        step = (step + 1) % total;
+        show();
+        run();
+      };
+      const run = () => {
+        clearTimeout(timer);
+        const going = visible && !stopped;
+        this.classList.toggle('is-playing', going);
+        // The last picture stays longer, so that it can be read.
+        if (going) timer = window.setTimeout(next, step === total - 1 ? 4500 : pace);
+      };
+      this.querySelector('.fl-play')!.addEventListener('click', () => {
+        stopped = !stopped;
+        run();
+      });
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry!.isIntersecting;
+          run();
+        },
+        { threshold: 0.4 },
+      ).observe(this);
+
+      if (stopped && this.dataset.flow === 'hierarchy') step = total - 1;
+      this.classList.add('is-ready');
+      show();
+    }
+  }
+  customElements.define('cosmic-flow', CosmicFlow);
+</script>

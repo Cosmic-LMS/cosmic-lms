@@ -40,6 +40,25 @@ bun run lint           # every English page has a Russian twin, types are valid
 
 Node 22.12+ is required (Astro 6).
 
+## Screenshots, clips and schemes
+
+A page that uses them has the `.mdx` extension in both languages and imports the component:
+
+```mdx
+import Clip from '@components/Clip.astro';
+
+<Clip name="review" />
+```
+
+| Component | What it shows | Files |
+|-----------|---------------|-------|
+| `Shot` | A framed screenshot with numbered notes | `src/assets/media/<lang>/<name>.webp` |
+| `Clip` | A silent video with steps. `compact` shows one step at a time | `.webm`, `.mp4` and a `.webp` poster with the same name |
+| `Flow` | An animated scheme drawn with HTML and CSS | none |
+| `Tour` | Tabs with clips on the front page | the clips it names |
+
+All texts, positions of the numbers and start times of the steps are in `src/data/media.json`, in English and Russian. The build fails if a file is missing. Take screenshots only in the [demo](https://app.cosmiclms.app/demo), never in a real school.
+
 ## Notes
 
 - `scripts/generate-llms.mjs` runs after `astro build` and writes `llms.txt` and `llms-full.txt` for AI assistants. A new section folder must be added to its `SECTIONS` list.
