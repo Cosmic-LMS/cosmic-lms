@@ -63,7 +63,7 @@ marks every criterion, leaves a comment and either passes the work or sends it b
 
 - Unsent reviews are saved as drafts, and past attempts stay in the history
 - Teachers can be limited to the courses they review
-- Reviewers and students get notifications in the app and in Telegram
+- Reviewers hear about new work in Telegram, students see the result in the app and in Telegram
 
 ![Reviewing homework: the rubric on the left, the student's answer on the right](docs/images/homework-review.jpg)
 
