@@ -135,6 +135,10 @@ describe('the demo SQL database', () => {
 })
 
 describe('homework handover between seats', () => {
+  beforeEach(() => {
+    resetDemoState('student')
+  })
+
   it("puts the visitor's own submission at the top of the reviewer queue", async () => {
     const student = { role: 'student', locale: 'en' } as const
     const teacher = { role: 'teacher', locale: 'en' } as const
@@ -156,5 +160,52 @@ describe('homework handover between seats', () => {
 
     expect(body.assignments[0].content).toBe('my three questions')
     expect(body.assignments.length).toBe(3)
+  })
+
+  const teacher = { role: 'teacher', locale: 'en' } as const
+  const student = { role: 'student', locale: 'en' } as const
+  const call = async (
+    seat: typeof teacher | typeof student,
+    method: string,
+    path: string,
+    body: Record<string, unknown> = {}
+  ) => (await answerDemoRequest(new URL(API + path), method, body, seat)).json()
+  const queue = '/curriculum/assignments/reviewer'
+
+  it('still shows a taken work as taken when the page loads it again', async () => {
+    await call(teacher, 'POST', '/curriculum/assignments/demo-a1/take')
+
+    const { assignment } = await call(teacher, 'GET', '/curriculum/assignments/demo-a1')
+    expect(assignment.status).toBe('on_review')
+    expect(assignment.reviewerId).toBe('demo-teacher')
+
+    const waiting = await call(teacher, 'GET', `${queue}?status=waiting&page=1&limit=20`)
+    expect(waiting.assignments.map((item: { id: string }) => item.id)).toEqual(['demo-a2'])
+    expect(waiting.pagination).toEqual({ page: 1, limit: 20, total: 1, totalPages: 1 })
+  })
+
+  it('carries a verdict to the student and takes the reworked answer back', async () => {
+    const sent = await call(student, 'POST', '/curriculum/assignments', { content: 'first try' })
+    const path = `/curriculum/assignments/${sent.assignment.id}`
+
+    await call(teacher, 'POST', `${path}/take`)
+    await call(teacher, 'POST', `${path}/review`, { score: 40, comment: 'One more go' })
+
+    const returned = await call(student, 'GET', '/curriculum/assignments/student')
+    expect(returned.assignments).toHaveLength(1)
+    expect(returned.assignments[0]).toMatchObject({
+      status: 'rework',
+      score: 40,
+      reviewerComment: 'One more go',
+    })
+
+    await call(student, 'POST', `${path}/rework`, { content: 'second try' })
+    const again = await call(teacher, 'GET', path)
+    expect(again.assignment).toMatchObject({ status: 'waiting', content: 'second try' })
+    expect(again.assignment.score).toBeUndefined()
+
+    await call(teacher, 'POST', `${path}/review`, { score: 90 })
+    const passed = await call(teacher, 'GET', path)
+    expect(passed.assignment.status).toBe('passed')
   })
 })

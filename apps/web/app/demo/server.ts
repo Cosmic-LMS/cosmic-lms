@@ -27,6 +27,7 @@
  */
 import type { Locale } from '@/constants/locales'
 import type { DemoRole } from './config'
+import type { Assignment } from '@/app/types'
 import { demoUser } from './fixtures/user'
 import {
   ALL_LESSONS,
@@ -156,6 +157,14 @@ interface SharedState {
     content: string
     submittedAt: string
   }>
+  /**
+   * What the reviewer did with each piece of work, by assignment id.
+   *
+   * The review page takes or grades a work and then loads it again, exactly as
+   * it does against the real API. An answer that is only right once leaves the
+   * page showing "waiting" and the button looking dead.
+   */
+  reviews?: Record<string, Partial<Assignment>>
 }
 
 function readShared(): SharedState {
@@ -224,6 +233,30 @@ function invite(locale: Locale): Response {
 
 function pause(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+/** Every piece of work in the queue, with whatever a reviewer has done to it. */
+function allAssignments(ctx: DemoContext): Assignment[] {
+  const reviews = readShared().reviews ?? {}
+  return [...ownSubmissions(ctx), ...demoQueue(ctx.locale)].map((item) => ({
+    ...item,
+    ...reviews[item.id],
+  }))
+}
+
+function findAssignment(ctx: DemoContext, id: string | undefined): Assignment | undefined {
+  return allAssignments(ctx).find((item) => item.id === id)
+}
+
+function saveReview(id: string, review: Partial<Assignment>): void {
+  const shared = readShared()
+  shared.reviews = { ...shared.reviews, [id]: { ...shared.reviews?.[id], ...review } }
+  writeShared(shared)
+}
+
+function reviewerFields(role: DemoRole): Partial<Assignment> {
+  const reviewer = demoUser(role)
+  return { reviewerId: reviewer.id, reviewerName: `${reviewer.firstName} ${reviewer.lastName}` }
 }
 
 /**
@@ -731,7 +764,10 @@ const routes: Route[] = [
     path: '/curriculum/assignments/student',
     // Nothing is pre-filled: the tour starts before the task, and a submission
     // already sitting there takes away the one thing there is to do here.
-    handle: (_params, _body, ctx) => json({ assignments: ownSubmissions(ctx) }),
+    handle: (_params, _body, ctx) => {
+      const own = new Set(ownSubmissions(ctx).map((item) => item.id))
+      return json({ assignments: allAssignments(ctx).filter((item) => own.has(item.id)) })
+    },
   },
   {
     method: 'POST',
@@ -754,8 +790,22 @@ const routes: Route[] = [
     path: '/curriculum/assignments/reviewer',
     // The visitor's own submission first: it is the one piece of the queue they
     // wrote themselves, and burying it under two strangers wastes the handover.
-    handle: (_params, _body, ctx) =>
-      json({ assignments: [...ownSubmissions(ctx), ...demoQueue(ctx.locale)] }),
+    handle: (_params, _body, ctx, url) => {
+      const status = url.searchParams.get('status')
+      const page = Number(url.searchParams.get('page')) || 1
+      const limit = Number(url.searchParams.get('limit')) || 20
+      const found = allAssignments(ctx).filter((item) => !status || item.status === status)
+
+      return json({
+        assignments: found.slice((page - 1) * limit, page * limit),
+        pagination: {
+          page,
+          limit,
+          total: found.length,
+          totalPages: Math.ceil(found.length / limit),
+        },
+      })
+    },
   },
   {
     method: 'GET',
@@ -763,29 +813,21 @@ const routes: Route[] = [
     // Opening one piece of work is the whole point of the review queue, and a
     // list that leads to "failed to load" is worse than no list at all.
     handle: (params, _body, ctx) => {
-      const all = [...ownSubmissions(ctx), ...demoQueue(ctx.locale)]
-      const assignment = all.find((item) => item.id === params.id)
+      const assignment = findAssignment(ctx, params.id)
       return assignment ? json({ assignment }) : json({ error: 'Not found' }, 404)
     },
   },
   {
     method: 'POST',
     path: '/curriculum/assignments/:id/take',
-    // Claiming work for review changes nothing a guest could come back to, so
-    // the demo says yes and hands the same work back marked as taken.
+    // Remembered for the rest of the tab: the page loads the work again right
+    // after taking it, and has to find it taken.
     handle: (params, _body, ctx) => {
-      const all = [...ownSubmissions(ctx), ...demoQueue(ctx.locale)]
-      const assignment = all.find((item) => item.id === params.id)
+      const assignment = findAssignment(ctx, params.id)
       if (!assignment) return json({ error: 'Not found' }, 404)
 
-      return json({
-        assignment: {
-          ...assignment,
-          status: 'on_review',
-          reviewerId: demoUser(ctx.role).id,
-          reviewerName: `${demoUser(ctx.role).firstName} ${demoUser(ctx.role).lastName}`,
-        },
-      })
+      saveReview(assignment.id, { status: 'on_review', ...reviewerFields(ctx.role) })
+      return json({ assignment: findAssignment(ctx, assignment.id) })
     },
   },
   {
@@ -794,23 +836,37 @@ const routes: Route[] = [
     // A verdict is the teacher's half of the product, so the demo lets it be
     // given and shows the result — it just does not outlive the tab.
     handle: (params, body, ctx) => {
-      const all = [...ownSubmissions(ctx), ...demoQueue(ctx.locale)]
-      const assignment = all.find((item) => item.id === params.id)
+      const assignment = findAssignment(ctx, params.id)
       if (!assignment) return json({ error: 'Not found' }, 404)
 
       const score = Number(body.score ?? 0)
-      return json({
-        assignment: {
-          ...assignment,
-          status: score >= (assignment.passThreshold ?? 70) ? 'passed' : 'rework',
-          score,
-          reviewerComment: typeof body.comment === 'string' ? body.comment : undefined,
-          criterias: (body.criterias as unknown) ?? assignment.projectCriterias,
-          reviewedAt: new Date().toISOString(),
-          reviewerId: demoUser(ctx.role).id,
-          reviewerName: `${demoUser(ctx.role).firstName} ${demoUser(ctx.role).lastName}`,
-        },
+      saveReview(assignment.id, {
+        status: score >= (assignment.passThreshold ?? 70) ? 'passed' : 'rework',
+        score,
+        reviewerComment: typeof body.comment === 'string' ? body.comment : undefined,
+        criterias: (body.criterias as Assignment['criterias']) ?? assignment.projectCriterias,
+        reviewedAt: new Date().toISOString(),
+        ...reviewerFields(ctx.role),
       })
+      return json({ assignment: findAssignment(ctx, assignment.id) })
+    },
+  },
+  {
+    method: 'POST',
+    path: '/curriculum/assignments/:id/rework',
+    // The way back: work a teacher returned goes to the queue again, so the
+    // visitor can walk the whole loop from both seats.
+    handle: (params, body, ctx) => {
+      const shared = readShared()
+      const submission = shared.submissions.find((item) => item.id === params.id)
+      if (!submission) return json({ error: 'Not found' }, 404)
+
+      submission.content = String(body.content ?? '')
+      submission.submittedAt = new Date().toISOString()
+      delete shared.reviews?.[submission.id]
+      writeShared(shared)
+
+      return json({ assignment: findAssignment(ctx, submission.id) })
     },
   },
   {
