@@ -9,6 +9,9 @@ export default defineConfig({
   site: 'https://docs.cosmiclms.app',
   output: 'static',
   trailingSlash: 'always',
+  // The MDX integration takes this value from here. Without it, tables on .mdx
+  // pages come out as plain text with vertical bars.
+  markdown: { gfm: true },
   integrations: [
     starlight({
       title: 'Cosmic LMS',
