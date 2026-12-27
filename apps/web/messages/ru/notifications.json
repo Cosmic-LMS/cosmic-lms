@@ -1,0 +1,27 @@
+{
+  "title": "Уведомления",
+  "empty": "Уведомлений пока нет",
+  "count": "{count} новых",
+  "viewAll": "Все домашние задания",
+  "markAllRead": "Отметить все прочитанными",
+  "justNow": "Только что",
+  "minutesAgo": "{count} мин назад",
+  "hoursAgo": "{count} ч назад",
+  "daysAgo": "{count} дн назад",
+  "telegramPromo": {
+    "title": "Подключи Telegram",
+    "message": "Получай уведомления о домашних заданиях прямо в бот"
+  },
+  "homework": {
+    "reworkTitle": "Требуется доработка",
+    "reworkMessage": "«{projectTitle}» нужно доработать",
+    "passedTitle": "Домашка зачтена!",
+    "passedMessage": "«{projectTitle}» — {score}%",
+    "failedTitle": "Домашка не зачтена",
+    "failedMessage": "«{projectTitle}» — {score}%"
+  },
+  "announcement": {
+    "cta": "Подробнее",
+    "dismiss": "Скрыть"
+  }
+}

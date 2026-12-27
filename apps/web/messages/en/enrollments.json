@@ -1,0 +1,21 @@
+{
+  "title": "Student Enrollments",
+  "subtitle": "Enroll students in courses",
+  "noStudentSelected": "Select a student to get started",
+  "searchPlaceholder": "Search by email or name...",
+  "changeStudent": "Change",
+  "noCoursesAvailable": "All courses are already available to this student",
+  "noEnrollments": "Student has no active enrollments",
+  "confirmDelete": "Delete enrollment for course \"{course}\"?",
+  "errorLoading": "Error loading data",
+  "progress": "Progress",
+  "delete": "Delete enrollment",
+  "availableCourses": "Available Courses",
+  "currentEnrollments": "Current Enrollments",
+  "loadingCourses": "Loading courses...",
+  "loadingEnrollments": "Loading enrollments...",
+  "enrolling": "Enrolling...",
+  "enrollButtonCount": "Enroll in {count} course{count, plural, one {} other {s}}",
+  "successCreated": "Successfully enrolled in {count} course{count, plural, one {} other {s}}",
+  "successSkipped": "Skipped {count} course{count, plural, one {} other {s}} (already enrolled)"
+}

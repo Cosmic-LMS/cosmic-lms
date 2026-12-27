@@ -1,0 +1,5 @@
+{
+  "aiContext": "AI Tutor Context (FAQ)",
+  "aiContextHint": "Hidden from students. Used only when the AI tutor builds its context. Put short, vetted answers to common process questions and ambiguous parts of the project brief — keep open-ended learning questions out.",
+  "aiContextPlaceholder": "Example:\n\n## Submission format\nPaste your answer text directly into the response field. If you attach external documents, make sure the link is open to anyone with the link.\n\n## One issue = one bug report\nIf two values cause the same defect, file one bug report. If two values cause different defects, file two."
+}

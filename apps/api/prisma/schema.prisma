@@ -1,0 +1,683 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tenant {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String   @db.VarChar(255)
+  slug          String   @unique @db.VarChar(100)
+  schoolName    String   @default("CosmicLMS") @map("school_name") @db.VarChar(100)
+  schoolTagline String   @default("Education OS") @map("school_tagline") @db.VarChar(255)
+  schoolIcon    String?  @map("school_icon") @db.VarChar(500)
+  schoolLogo    String?  @map("school_logo") @db.VarChar(500)
+  metadata      Json?    @default("{}") @db.JsonB
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isActive      Boolean  @default(true) @map("is_active")
+  plan          String   @default("free") @map("plan") @db.VarChar(50)
+  maxStudents   Int?     @map("max_students")
+  maxStaff      Int?     @map("max_staff")
+
+  staff        Staff[]
+  students     Student[]
+  professions  Profession[]
+  courses      Course[]
+  topics       Topic[]
+  certificates           Certificate[]
+  notifications          Notification[]
+  messengerMessages      MessengerMessage[]
+  supportConversations   SupportConversation[]
+
+  @@map("tenants")
+}
+
+model Staff {
+  id                  String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String       @db.VarChar(255)
+  passwordHash        String       @map("password_hash") @db.VarChar(255)
+  firstName           String?      @map("first_name") @db.VarChar(100)
+  lastName            String?      @map("last_name") @db.VarChar(100)
+  roles               UserRole[]   @default([student])
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastLoginAt         DateTime?    @map("last_login_at") @db.Timestamptz(6)
+  isActive            Boolean      @default(true) @map("is_active")
+  // Tokens issued (JWT iat) before this moment are rejected — set on password
+  // change/reset so a leaked token stops working. NULL = never changed.
+  passwordChangedAt   DateTime?    @map("password_changed_at") @db.Timestamptz(6)
+  tenantId            String       @map("tenant_id") @db.Uuid
+  studentId           String?      @unique @map("student_id") @db.Uuid
+  metadata            Json?        @default("{}")
+  avatarUrl           String?      @map("avatar_url") @db.VarChar(500)
+  reviewedAssignments Assignment[]
+  reviewDrafts        ReviewDraft[]
+  student             Student?     @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  tenant              Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, email])
+  @@map("staff")
+}
+
+model Student {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String         @db.VarChar(255)
+  passwordHash String?        @map("password_hash") @db.VarChar(255)
+  status       StudentStatus  @default(active)
+  // See Staff.passwordChangedAt
+  passwordChangedAt DateTime? @map("password_changed_at") @db.Timestamptz(6)
+  metadata     Json?          @default("{}")
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  firstName    String?        @map("first_name") @db.VarChar(100)
+  lastName     String?        @map("last_name") @db.VarChar(100)
+  tenantId     String         @map("tenant_id") @db.Uuid
+  avatarUrl    String?        @map("avatar_url") @db.VarChar(500)
+  momentum          Int       @default(0)
+  momentumUpdatedAt DateTime? @map("momentum_updated_at") @db.Timestamptz(6)
+  assignments  Assignment[]
+  certificates Certificate[]
+  enrollments  Enrollment[]
+  staffProfile          Staff?
+  progress              UserProgress[]
+  supportConversation   SupportConversation?
+  feedback              Feedback[]
+  tenant                Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, email])
+  @@index([tenantId, status], map: "idx_students_tenant_status")
+  @@index([tenantId, createdAt], map: "idx_students_tenant_created")
+  @@map("students")
+}
+
+model Profession {
+  id              Int              @id @default(autoincrement())
+  slug            String           @db.VarChar(100)
+  title           String           @db.VarChar(255)
+  description     String?          @db.Text
+  position        Int              @default(0)
+  isActive        Boolean          @default(true) @map("is_active")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  iconPath        String?          @map("icon_path") @db.VarChar(255)
+  tenantId        String           @map("tenant_id") @db.Uuid
+  careerPathNodes CareerPathNode[]
+  courses         Course[]
+  glossaryTerms   GlossaryTerm[]
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, slug])
+  @@map("professions")
+}
+
+model GlossaryTerm {
+  id              String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  professionId    Int        @map("profession_id")
+  slug            String     @db.VarChar(150)
+  title           String     @db.VarChar(255)
+  shortDefinition String     @map("short_definition") @db.Text
+  content         Json?      @db.JsonB
+  linkedCourseIds Int[]      @default([]) @map("linked_course_ids")
+  isActive        Boolean    @default(true) @map("is_active")
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  profession      Profession @relation(fields: [professionId], references: [id], onDelete: Cascade)
+
+  @@unique([professionId, slug])
+  @@index([professionId, isActive], map: "idx_glossary_terms_profession_active")
+  @@map("glossary_terms")
+}
+
+model Course {
+  id                  Int                  @id @default(autoincrement())
+  professionId        Int                  @map("profession_id")
+  title               String               @db.VarChar(255)
+  description         String?
+  position            Int                  @default(0)
+  isActive            Boolean              @default(true) @map("is_active")
+  isPublic            Boolean              @default(false) @map("is_public")
+  logoUrl             String?              @map("logo_url") @db.VarChar(255)
+  slug                String               @db.VarChar(100)
+  tenantId            String               @map("tenant_id") @db.Uuid
+  metadata            Json?                @default("{}") @db.JsonB
+  certificates        Certificate[]
+  sourceRelationships CourseRelationship[] @relation("SourceCourseRelationships")
+  targetRelationships CourseRelationship[] @relation("TargetCourseRelationships")
+  profession          Profession           @relation(fields: [professionId], references: [id], onDelete: Cascade)
+  tenant              Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  enrollments         Enrollment[]
+  projects            Project[]
+  sections            Section[]
+
+  @@unique([tenantId, slug])
+  @@map("courses")
+}
+
+model Section {
+  id       Int      @id @default(autoincrement())
+  courseId Int      @map("course_id")
+  title    String   @db.VarChar(255)
+  position Int      @default(0)
+  isActive Boolean  @default(true) @map("is_active")
+  lessons  Lesson[]
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("sections")
+}
+
+model Lesson {
+  id                  Int                  @id @default(autoincrement())
+  sectionId           Int                  @map("section_id")
+  title               String               @db.VarChar(255)
+  type                LessonType           @default(lesson)
+  videoUrl            String?              @map("video_url") @db.VarChar(2048)
+  durationSec         Int?                 @map("duration_sec")
+  position            Int                  @default(0)
+  isActive            Boolean              @default(true) @map("is_active")
+  slug                String?              @db.VarChar(255)
+  videoMeta           Json?                @map("video_meta")
+  transcript          Json?                @map("transcript")
+  careerPathNodes     CareerPathNode[]
+  contentBlocks       ContentBlock[]
+  sourceRelationships LessonRelationship[] @relation("SourceRelationships")
+  targetRelationships LessonRelationship[] @relation("TargetRelationships")
+  topics              LessonTopic[]
+  section             Section              @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  progress            UserProgress[]
+
+  @@index([slug])
+  @@map("lessons")
+}
+
+model ContentBlock {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId  Int              @map("lesson_id")
+  type      ContentBlockType
+  content   Json?
+  mediaUrl  String?          @map("media_url") @db.VarChar(255)
+  position  Int              @default(0)
+  isActive  Boolean          @default(true) @map("is_active")
+  sharing   Json?            @db.JsonB
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  lesson    Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("content_blocks")
+}
+
+model Topic {
+  id        Int           @id @default(autoincrement())
+  title     String        @db.VarChar(255)
+  slug      String        @db.VarChar(255)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenantId  String        @map("tenant_id") @db.Uuid
+  lessons   LessonTopic[]
+  tenant    Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, slug])
+  @@map("topics")
+}
+
+model LessonTopic {
+  lessonId Int
+  topicId  Int
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  topic    Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, topicId])
+  @@map("lesson_topics")
+}
+
+model Enrollment {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId   String           @map("student_id") @db.Uuid
+  courseId    Int              @map("course_id")
+  status      EnrollmentStatus @default(active)
+  startedAt   DateTime?        @map("started_at") @db.Timestamptz(6)
+  completedAt DateTime?        @map("completed_at") @db.Timestamptz(6)
+  course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  student     Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId], map: "enrollments_student_course_unique")
+  @@index([status, studentId], map: "idx_enrollments_status_student")
+  @@index([studentId], map: "idx_enrollments_student_id")
+  @@map("enrollments")
+}
+
+model UserProgress {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId    String         @map("student_id") @db.Uuid
+  lessonId     Int            @map("lesson_id")
+  status       ProgressStatus @default(not_started)
+  lastAccessed DateTime?      @map("last_accessed") @db.Timestamptz(6)
+  completedAt  DateTime?      @map("completed_at") @db.Timestamptz(6)
+  customInfo   Json?          @map("custom_info")
+  lesson       Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student      Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, lessonId], map: "user_progress_student_lesson_unique")
+  @@index([status, studentId], map: "idx_student_progress_status_student")
+  @@index([lessonId, status], map: "idx_student_progress_lesson_status")
+  @@map("student_progress")
+}
+
+model FeatureFlag {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  key         String   @db.VarChar(100)
+  enabled     Boolean  @default(true)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([tenantId, key])
+  @@map("feature_flags")
+}
+
+model Project {
+  id            Int          @id @default(autoincrement())
+  courseId      Int          @map("course_id")
+  title         String       @db.VarChar(255)
+  description   String?
+  passThreshold Int          @default(70) @map("pass_threshold")
+  maxAttempts   Int          @default(3) @map("max_attempts")
+  position      Int          @default(0)
+  isActive      Boolean      @default(true) @map("is_active")
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  criterias     Json?        @db.JsonB
+  aiCheckEnabled Boolean     @default(false) @map("ai_check_enabled")
+  aiPrompt      String?      @map("ai_prompt") @db.Text
+  aiContext     String?      @map("ai_context") @db.Text
+  assignments   Assignment[]
+  course        Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("projects")
+}
+
+model Assignment {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId       String           @map("student_id") @db.Uuid
+  projectId       Int              @map("project_id")
+  reviewerId      String?          @map("reviewer_id") @db.Uuid
+  content         String           @db.Text
+  aiFeedback      String?          @map("ai_feedback") @db.Text
+  status          AssignmentStatus @default(waiting)
+  score           Int?
+  extraAttempts   Int              @default(0) @map("extra_attempts")
+  reviewerComment String?          @map("reviewer_comment") @db.Text
+  submittedAt     DateTime         @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  reviewedAt      DateTime?        @map("reviewed_at") @db.Timestamptz(6)
+  criterias       Json?            @db.JsonB
+  project         Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reviewer        Staff?           @relation(fields: [reviewerId], references: [id], onDelete: SetNull)
+  student           Student            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  attempts          Attempt[]
+  messengerMessages MessengerMessage[]
+  reviewDrafts      ReviewDraft[]
+
+  @@index([status])
+  @@index([studentId])
+  @@index([reviewerId])
+  @@map("assignments")
+}
+
+// A reviewer's unsent review: the grade, the comment and the per-criterion
+// marks they have prepared but not yet sent to the student. Kept out of
+// `assignments` so no student-facing query can ever carry it, and so the
+// draft can simply be deleted once the real review is submitted.
+// One draft per (work, reviewer) — two reviewers never overwrite each other.
+model ReviewDraft {
+  assignmentId String     @map("assignment_id") @db.Uuid
+  authorId     String     @map("author_id") @db.Uuid
+  score        Int?
+  comment      String?    @db.Text
+  criterias    Json?      @db.JsonB
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  author       Staff      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@id([assignmentId, authorId])
+  @@index([assignmentId])
+  @@map("review_drafts")
+}
+
+model Attempt {
+  id              String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  assignmentId    String      @map("assignment_id") @db.Uuid
+  content         String      @db.Text
+  aiFeedback      String?     @map("ai_feedback") @db.Text
+  score           Int?
+  reviewerComment String?     @map("reviewer_comment") @db.Text
+  submittedAt     DateTime    @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  reviewedAt      DateTime?   @map("reviewed_at") @db.Timestamptz(6)
+  criterias       Json?       @db.JsonB
+  kind            AttemptKind @default(submission)
+  /// Full AI pre-check conversation for `kind = precheck` rows; one row holds every turn.
+  /// A partial unique index enforces that (Prisma cannot express one, so it is applied by hand):
+  ///   CREATE UNIQUE INDEX attempts_one_precheck_per_assignment ON attempts (assignment_id) WHERE kind = 'precheck';
+  precheckTurns   Json?       @map("precheck_turns") @db.JsonB
+  assignment      Assignment  @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@map("attempts")
+}
+
+enum AttemptKind {
+  precheck
+  submission
+
+  @@map("attempt_kind")
+}
+
+model CareerPathNode {
+  id             Int        @id @default(autoincrement())
+  professionId   Int        @map("profession_id")
+  lessonId       Int        @map("lesson_id")
+  xPosition      Int        @map("x_position")
+  yPosition      Int        @map("y_position")
+  customIconPath String?    @map("custom_icon_path") @db.VarChar(255)
+  lesson         Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  profession     Profession @relation(fields: [professionId], references: [id], onDelete: Cascade)
+
+  @@unique([professionId, lessonId])
+  @@index([professionId])
+  @@map("career_path_nodes")
+}
+
+model LessonRelationship {
+  sourceLessonId   Int    @map("source_lesson_id")
+  targetLessonId   Int    @map("target_lesson_id")
+  relationshipType String @map("relationship_type") @db.VarChar(50)
+  sourceLesson     Lesson @relation("SourceRelationships", fields: [sourceLessonId], references: [id], onDelete: Cascade)
+  targetLesson     Lesson @relation("TargetRelationships", fields: [targetLessonId], references: [id], onDelete: Cascade)
+
+  @@id([sourceLessonId, targetLessonId, relationshipType])
+  @@index([sourceLessonId])
+  @@index([targetLessonId])
+  @@map("lesson_relationships")
+}
+
+model CourseRelationship {
+  sourceCourseId   Int    @map("source_course_id")
+  targetCourseId   Int    @map("target_course_id")
+  relationshipType String @map("relationship_type") @db.VarChar(50)
+  sourceCourse     Course @relation("SourceCourseRelationships", fields: [sourceCourseId], references: [id], onDelete: Cascade)
+  targetCourse     Course @relation("TargetCourseRelationships", fields: [targetCourseId], references: [id], onDelete: Cascade)
+
+  @@id([sourceCourseId, targetCourseId, relationshipType])
+  @@index([sourceCourseId])
+  @@index([targetCourseId])
+  @@map("course_relationships")
+}
+
+model StorageFile {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  key        String   @db.VarChar(500)
+  fileName   String   @map("file_name") @db.VarChar(255)
+  mimeType   String   @map("mime_type") @db.VarChar(100)
+  size       BigInt
+  variants   Json?    @db.JsonB
+  entityType String   @map("entity_type") @db.VarChar(50)
+  entityId   String   @map("entity_id") @db.VarChar(100)
+  field      String   @db.VarChar(50)
+  uploadedBy String?  @map("uploaded_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([tenantId, key])
+  @@index([tenantId, entityType, entityId])
+  @@map("storage_files")
+}
+
+model ExternalDatabase {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId          String    @map("tenant_id") @db.Uuid
+  name              String    @db.VarChar(100)
+  slug              String    @db.VarChar(100)
+  description       String?   @db.Text
+  host              String    @db.VarChar(255)
+  port              Int       @default(5432)
+  databaseName      String    @map("database_name") @db.VarChar(100)
+  username          String    @db.VarChar(100)
+  passwordEncrypted String    @map("password_encrypted") @db.Text
+  sslMode           String    @default("prefer") @map("ssl_mode") @db.VarChar(20)
+  schemaImageUrl    String?   @map("schema_image_url") @db.VarChar(500)
+  schemaPdfUrl      String?   @map("schema_pdf_url") @db.VarChar(500)
+  maxQueryTime      Int       @default(5000) @map("max_query_time")
+  maxRows           Int       @default(100) @map("max_rows")
+  isActive          Boolean   @default(true) @map("is_active")
+  lastTestedAt      DateTime? @map("last_tested_at") @db.Timestamptz(6)
+  lastTestSuccess   Boolean?  @map("last_test_success")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdById       String?   @map("created_by_id") @db.Uuid
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
+  @@map("external_databases")
+}
+
+model Certificate {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId       String   @map("student_id") @db.Uuid
+  courseId        Int      @map("course_id")
+  tenantId        String   @map("tenant_id") @db.Uuid
+  code            String   @unique @db.VarChar(50)
+  issuedAt        DateTime @default(now()) @map("issued_at") @db.Timestamptz(6)
+  progressPercent Int      @map("progress_percent")
+  studentName     String   @map("student_name") @db.VarChar(255)
+  courseName      String   @map("course_name") @db.VarChar(255)
+  locale          String   @default("ru") @db.VarChar(10)
+  metadata        Json?    @db.JsonB
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+  @@index([tenantId])
+  @@index([courseId])
+  @@map("certificates")
+}
+
+model Feedback {
+  id         String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId  String          @map("student_id") @db.Uuid
+  targetType FeedbackTarget  @map("target_type")
+  targetId   Int             @map("target_id")
+  reaction   LessonReaction?
+  nps        Int?
+  tags       String[]        @default([])
+  comment    String?         @db.Text
+  // Review state stored inline as { status, note?, at, by, byEmail? }.
+  // null = not reviewed yet ("new"). Single jsonb column to keep the table
+  // schema tight; staff lookup is best-effort by uuid (no FK).
+  review     Json?           @db.JsonB
+  createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, targetType, targetId])
+  @@index([targetType, targetId])
+  @@map("feedback")
+}
+
+enum FeedbackTarget {
+  lesson
+  section
+  course
+
+  @@map("feedback_target")
+}
+
+enum LessonReaction {
+  fire
+  ok
+  boring
+  hard
+  broken
+
+  @@map("lesson_reaction")
+}
+
+enum ContentBlockType {
+  text
+  image
+  video
+  code
+  test
+  task
+  button
+  modal
+  html
+
+  @@map("content_block_type")
+}
+
+enum UserRole {
+  student
+  teacher
+  admin
+
+  @@map("user_role")
+}
+
+enum StudentStatus {
+  active
+  paused
+  archived
+
+  @@map("student_status")
+}
+
+enum LessonType {
+  lesson
+  task
+
+  @@map("lesson_type")
+}
+
+enum EnrollmentStatus {
+  active
+  completed
+  canceled
+
+  @@map("enrollment_status")
+}
+
+enum ProgressStatus {
+  not_started
+  in_progress
+  completed
+
+  @@map("progress_status")
+}
+
+enum AssignmentStatus {
+  prechecked
+  waiting
+  on_review
+  rework
+  passed
+  failed
+
+  @@map("assignment_status")
+}
+
+model Notification {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  userEmail      String?   @map("user_email") @db.VarChar(255)
+  type           String    @db.VarChar(50)
+  titleKey       String    @map("title_key") @db.VarChar(255)
+  messageKey     String    @map("message_key") @db.VarChar(255)
+  data           Json?     @db.JsonB
+  link           String?   @db.VarChar(500)
+  icon           String?   @db.VarChar(50)
+  active         Boolean   @default(true)
+  audienceFilter String?   @map("audience_filter") @db.VarChar(100)
+  readAt         DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt      DateTime? @map("expires_at") @db.Timestamptz(6)
+
+  tenant     Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  dismissals NotificationDismissal[]
+
+  @@index([tenantId, active])
+  @@index([tenantId, userEmail, readAt])
+  @@map("notifications")
+}
+
+model NotificationDismissal {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  notificationId String   @map("notification_id") @db.Uuid
+  userEmail      String   @map("user_email") @db.VarChar(255)
+  tenantId       String   @map("tenant_id") @db.Uuid
+  dismissedAt    DateTime @default(now()) @map("dismissed_at") @db.Timestamptz(6)
+
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, userEmail, tenantId])
+  @@map("notification_dismissals")
+}
+
+model SupportConversation {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  studentId       String?  @unique @map("student_id") @db.Uuid
+  sessionId       String?  @unique @map("session_id") @db.VarChar(100)
+  visitorName     String?  @map("visitor_name") @db.VarChar(100)
+  telegramChatId  BigInt?  @map("telegram_chat_id")
+  status          String   @default("open") @db.VarChar(20)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  student  Student?         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  messages SupportMessage[]
+
+  @@index([tenantId, status])
+  @@map("support_conversations")
+}
+
+model MessengerMessage {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId      String   @map("tenant_id") @db.Uuid
+  assignmentId  String   @map("assignment_id") @db.Uuid
+  channel       String   @db.VarChar(20) // telegram, slack, discord, ...
+  recipientId   String   @map("recipient_id") @db.VarChar(100)
+  externalMsgId String?  @map("external_msg_id") @db.VarChar(100)
+  timeline      Json     @default("{}") @db.JsonB
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, channel, recipientId])
+  @@index([tenantId])
+  @@map("messenger_messages")
+}
+
+model SupportMessage {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  sender         String   @db.VarChar(20)
+  text           String   @db.Text
+  mediaUrl       String?  @map("media_url") @db.Text
+  mediaType      String?  @map("media_type") @db.VarChar(50)
+  telegramMsgId  Int?     @map("telegram_msg_id")
+  /// Admin's own reply message in the support chat — matched on `edited_message`
+  adminTgMsgId     Int?      @map("admin_tg_msg_id")
+  /// Copy delivered to the student's Telegram chat — edited in place when the admin edits
+  deliveredTgMsgId Int?      @map("delivered_tg_msg_id")
+  editedAt         DateTime? @map("edited_at") @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  conversation SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([telegramMsgId])
+  @@index([adminTgMsgId])
+  @@map("support_messages")
+}

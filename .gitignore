@@ -1,0 +1,59 @@
+# Test results
+test-results/
+playwright-report/
+playwright-results.json
+coverage/
+*.lcov
+
+# Bun
+.bun/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Local secrets drop-box (rotated tokens etc.) — never committed
+.secrets/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.codex/
+AGENTS.md
+.claude-code/
+.claude/commands/
+.linear-state/
+.tracker-state/
+.bsch-*-discovery/
+.robocop_cache/
+/shot.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Turbo
+.turbo/
+
+# Cloud edition (private submodule - not for public repo)
+*.cloud.ts
+*.cloud.tsx
+cloud/
+# Same-origin proxies for the Cloud API — thin, edition-neutral, must ship
+!apps/web/app/api/cloud/
+.gitmodules
+
+# backups
+*.bak
+*.orig

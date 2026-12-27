@@ -1,0 +1,60 @@
+{
+  "title": "School Analytics",
+  "subtitle": "Overview statistics and metrics for students and courses",
+  "overview": {
+    "totalStudents": "Total Students",
+    "activeStudents": "Active Students",
+    "last30Days": "in last 30 days",
+    "totalEnrollments": "Total Course Enrollments",
+    "completionRate": "Completion Rate"
+  },
+  "trends": {
+    "title": "Trends",
+    "newStudents": "New in 30 days",
+    "enrollments": "New course enrollments",
+    "completions": "Completions in 30 days"
+  },
+  "segments": {
+    "title": "Student Segments",
+    "active": "Active (7 days)",
+    "atRisk": "Slowing down (14-30 days)",
+    "inactive": "Inactive (>30 days)",
+    "completed": "Has completed courses"
+  },
+  "needsAttention": {
+    "title": "Stuck on Course",
+    "noStudents": "No stuck students",
+    "never": "Never",
+    "stuckAt": "Stuck at {progress}%"
+  },
+  "courses": {
+    "title": "Course Statistics",
+    "noCourses": "No courses",
+    "name": "Course Name",
+    "enrolled": "Enrolled",
+    "active": "Active",
+    "completed": "Completed",
+    "avgProgress": "Avg Progress"
+  },
+  "tutor": {
+    "title": "AI Tutor: Explicit Feedback",
+    "conversations": "Conversations",
+    "feedbackRate": "Feedback rate",
+    "helpfulShare": "Helpful",
+    "notHelpful": "Not helpful",
+    "weeklyTitle": "Weekly breakdown",
+    "week": "Week",
+    "feedbackShort": "Feedback",
+    "helpfulShort": "Helpful",
+    "reasonsTitle": "Reasons for 👎",
+    "reasonsEmpty": "No negative feedback yet",
+    "reasons": {
+      "not_understood": "Didn't understand the answer",
+      "wrong_question": "Answered the wrong question",
+      "too_generic": "Too generic",
+      "too_long": "Too long",
+      "other": "Other",
+      "unspecified": "Unspecified (legacy)"
+    }
+  }
+}

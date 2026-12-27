@@ -1,0 +1,59 @@
+{
+  "title": "Панель управления",
+  "subtitle": "Ваш прогресс и активные курсы.",
+  "signOut": "Выйти",
+  "inProgress": "Идет",
+  "progress": "Прогресс",
+  "resumeLearning": "Продолжить",
+  "noActiveCourses": "Нет активных курсов",
+  "startNewJourney": "Начните обучение сегодня.",
+  "exploreCourses": "Курсы",
+  "learningActivity": "Активность",
+  "thisWeek": "На этой неделе",
+  "lastWeek": "На прошлой неделе",
+  "weeklyGoal": "Цель недели",
+  "myCourses": "Мои курсы",
+  "viewAll": "Все",
+  "of": "из",
+  "accessibleLessons": "Доступно уроков",
+  "completedLessons": "Пройдено уроков",
+  "overallProgressLessons": "Общий прогресс (уроки)",
+  "lessonsCompletedShort": "уроков изучено",
+  "legendCompleted": "Пройдено",
+  "legendAvailable": "Доступные уроки",
+  "legendLocked": "Недоступные уроки",
+  "progressEmptyState": {
+    "title": "Ваша статистика",
+    "description": "Прогресс появится здесь, когда будут добавлены курсы"
+  },
+  "accessibleCoursesSuffix": "в {count, plural, one {# курсе} few {# курсах} many {# курсах} other {# курсах}}",
+  "allProfessions": "Все направления",
+  "loadError": "Не удалось загрузить курсы",
+  "loadErrorDescription": "Произошла ошибка при загрузке данных. Попробуйте обновить страницу.",
+  "retry": "Попробовать снова",
+  "emptyStates": {
+    "staff": {
+      "noCourses": {
+        "title": "Здесь появятся курсы",
+        "description": "Когда вы создадите курсы в редакторе, они отобразятся здесь. Начните с добавления первого курса.",
+        "action": "Перейти в редактор"
+      },
+      "dashboard": {
+        "title": "Здесь мог быть ваш курс",
+        "description": "В этом блоке отображается последний активный курс. Создайте первый курс, чтобы увидеть его здесь.",
+        "action": "Создать курс",
+        "badge": "Активный курс"
+      }
+    },
+    "student": {
+      "noCourses": {
+        "title": "Скоро здесь появятся курсы",
+        "description": "Как только преподаватели добавят учебные материалы, вы увидите их здесь."
+      },
+      "noActiveCourse": {
+        "title": "Здесь появится активный курс",
+        "description": "Запишитесь на курс, чтобы начать обучение и отслеживать свой прогресс."
+      }
+    }
+  }
+}

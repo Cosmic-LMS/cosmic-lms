@@ -1,0 +1,170 @@
+{
+  "selectionReport": "Сообщить о проблеме",
+  "page": {
+    "title": "Фидбек",
+    "subtitle": "Реакции учеников на уроки и NPS по разделам и курсам.",
+    "loading": "Загрузка…"
+  },
+  "tabs": {
+    "inbox": "Входящие",
+    "lessons": "Уроки",
+    "modules": "Разделы",
+    "courses": "Курсы",
+    "tutor": "Тьютор"
+  },
+  "lessonRating": {
+    "prompt": "Реакция на урок?",
+    "promptHint": "Можно пропустить",
+    "submitted": "Спасибо за реакцию!",
+    "change": "Изменить",
+    "yourReaction": "Твоя реакция",
+    "reactions": {
+      "fire": "Огонь",
+      "ok": "Норм",
+      "boring": "Скучно",
+      "hard": "Сложно",
+      "broken": "Сломано"
+    },
+    "followUp": {
+      "boring": {
+        "title": "Что было скучно?",
+        "placeholder": "Расскажи в двух словах (опционально)"
+      },
+      "hard": {
+        "title": "Что показалось сложным?",
+        "placeholder": "Расскажи подробнее (опционально)"
+      }
+    },
+    "buttons": {
+      "send": "Отправить",
+      "skip": "Пропустить"
+    },
+    "errors": {
+      "saveFailed": "Не удалось сохранить реакцию"
+    }
+  },
+  "moduleFeedback": {
+    "title": "Раздел «{title}» пройден!",
+    "subtitle": "Поделись впечатлением — это поможет улучшить курс для других учеников.",
+    "npsQuestion": "Насколько полезным был раздел?",
+    "npsLow": "совсем нет",
+    "npsHigh": "супер полезный",
+    "tagsQuestion": "Что можно улучшить?",
+    "tagsHint": "Выбери что подходит",
+    "tags": {
+      "too_hard": "Слишком сложно",
+      "too_easy": "Слишком просто",
+      "not_enough_practice": "Не хватило практики",
+      "not_enough_theory": "Не хватило теории",
+      "all_good": "Всё ок"
+    },
+    "commentLabel": "Хочешь добавить что-то?",
+    "commentPlaceholder": "Опционально",
+    "buttons": {
+      "later": "Не сейчас",
+      "submit": "Отправить"
+    },
+    "submitted": "Спасибо за фидбек!",
+    "errors": {
+      "saveFailed": "Не удалось отправить ответ"
+    }
+  },
+  "inbox": {
+    "tabLabel": "Inbox",
+    "empty": "Нет фидбека под текущие фильтры.",
+    "loadMore": "Показать ещё",
+    "loading": "Загрузка…",
+    "saveFailed": "Не удалось сохранить",
+    "filters": {
+      "status": "Статус",
+      "targetType": "Тип",
+      "all": "Все"
+    },
+    "sections": {
+      "withComment": "С комментариями",
+      "withoutComment": "Без комментариев"
+    },
+    "score": "Оценка {value}/10",
+    "targetTypes": {
+      "lesson": "Урок",
+      "section": "Модуль",
+      "course": "Курс"
+    },
+    "statuses": {
+      "new": "Новое",
+      "reviewed": "Просмотрено",
+      "action_needed": "Нужно действие",
+      "resolved": "Отработано",
+      "wont_fix": "Не будем чинить"
+    },
+    "columns": {
+      "target": "Объект",
+      "student": "Ученик",
+      "signal": "Реакция / NPS",
+      "comment": "Комментарий",
+      "status": "Статус",
+      "note": "Заметка"
+    },
+    "notePlaceholder": "Заметка ревьюера",
+    "saveNote": "Сохранить заметку",
+    "saved": "Сохранено",
+    "updatedAfterReview": "Обновлено после ревью",
+    "reviewedBy": "{name} · {date}",
+    "actions": {
+      "markReviewed": "Просмотрено",
+      "markActionNeeded": "Нужно действие",
+      "markResolved": "Отработано",
+      "markWontFix": "Не чиним"
+    }
+  },
+  "lessonAggregates": {
+    "hotSpot": "Горячая точка",
+    "avgScore": "Средняя оценка",
+    "scoreLabel": "Оценка {value}"
+  },
+  "courseFeedback": {
+    "title": "Курс «{title}» пройден! 🎉",
+    "subtitle": "Ты дошёл до конца курса. Поделись честными впечатлениями — это поможет нам сделать курс лучше для следующих учеников.",
+    "npsQuestion": "Насколько готов порекомендовать курс другу?",
+    "npsLow": "точно нет",
+    "npsHigh": "обязательно",
+    "prosQuestion": "Что понравилось?",
+    "prosHint": "Выбери что подходит",
+    "consQuestion": "Что можно улучшить?",
+    "consHint": "Выбери что подходит",
+    "pros": {
+      "structure_clear": "Понятная структура",
+      "balance_good": "Хороший баланс теории и практики",
+      "tasks_interesting": "Интересные задачи",
+      "support_great": "Поддержка автора на уровне",
+      "career_useful": "Полезно для карьеры",
+      "inspired_to_continue": "Захотелось продолжить учиться"
+    },
+    "cons": {
+      "more_practice_needed": "Не хватило практики",
+      "more_theory_needed": "Не хватило теории",
+      "too_hard": "Слишком сложно",
+      "too_easy": "Слишком просто",
+      "structure_confusing": "Структура запутанная",
+      "tasks_boring": "Скучные задачи"
+    },
+    "nextQuestion": "Понятно, что изучать дальше?",
+    "next": {
+      "label": "Следующие шаги",
+      "clear": "Да, понятно",
+      "unsure": "Примерно",
+      "lost": "Пока нет"
+    },
+    "commentLabel": "Что бы ты улучшил? Чего не хватило?",
+    "commentPlaceholder": "Опционально, но очень помогает",
+    "commentPrivacy": "Комментарий не публикуется — его видят только авторы курса",
+    "buttons": {
+      "later": "Не сейчас",
+      "submit": "Отправить"
+    },
+    "submitted": "Спасибо за фидбек!",
+    "errors": {
+      "saveFailed": "Не удалось отправить ответ"
+    }
+  }
+}

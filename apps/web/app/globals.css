@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "./theme-light.css";
+@import "./theme-atlas.css";
+
+/* Scan submodule packages so Tailwind keeps their classes in the prod build. */
+@source "../../../packages/*/web/**/*.{js,ts,jsx,tsx}";
+
+@layer base {
+  :root {
+    --cosmic-bg: var(--color-slate-950);
+    --cosmic-bg-card: var(--color-slate-900);
+    --cosmic-bg-secondary: #141420;
+    --cosmic-panel: #0d1117;
+    --career-node-ring: #1e1937;
+    --career-node-locked: #475569;
+    --career-node-locked-stroke: #64748b;
+    --cosmic-foreground: #e8e8f0;
+    --cosmic-accent: #6366f1;
+    --cosmic-accent-hover: #818cf8;
+    --cosmic-border: rgba(99, 102, 241, 0.2);
+    --cosmic-glow: rgba(99, 102, 241, 0.3);
+    --cosmic-text-muted: #9ca3af;
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body {
+    color: var(--cosmic-foreground);
+    background: var(--cosmic-bg);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+      sans-serif;
+    font-weight: 400;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  input, textarea {
+    font-family: inherit;
+  }
+
+  /* Hide outline on mouse/touch click, keep for keyboard navigation */
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Styled focus ring for keyboard (Tab) navigation */
+  *:focus-visible {
+    outline: 2px solid var(--cosmic-accent);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cosmic-glow {
+  box-shadow: 0 0 20px var(--cosmic-glow);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Glass morphism utilities */
+.glass-effect {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Smooth transitions for glass elements */
+@supports (backdrop-filter: blur(20px)) {
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Vertical menu styles */
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  body.menu-open {
+    overflow: auto;
+  }
+}
+
+/* Override @uiw/react-md-editor Markdown preview background */
+.wmde-markdown {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* Reviewer comment editor (@uiw/react-md-editor) */
+.comment-editor .w-md-editor {
+  background-color: var(--cosmic-bg-card);
+  border: 1px solid var(--color-slate-700);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+.comment-editor .w-md-editor-toolbar {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 6px 8px;
+}
+
+.comment-editor .w-md-editor-toolbar li > button {
+  color: var(--cosmic-text-muted);
+}
+
+.comment-editor .w-md-editor-toolbar li > button:hover,
+.comment-editor .w-md-editor-toolbar li.active > button {
+  color: #fff;
+  background-color: rgba(148, 163, 184, 0.15);
+}
+
+.comment-editor .w-md-editor-text-input,
+.comment-editor .w-md-editor-text-pre,
+.comment-editor .w-md-editor-text-pre > code {
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+}
+
+.comment-editor .w-md-editor-preview {
+  background-color: rgba(15, 23, 42, 0.4);
+  box-shadow: inset 1px 0 0 0 rgba(148, 163, 184, 0.15);
+}
+
+/* Compact markdown for reviewer comments inside dark cards */
+.markdown-text .wmde-markdown {
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.markdown-text .wmde-markdown p {
+  margin: 0 0 0.65em;
+}
+
+.markdown-text .wmde-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-text .wmde-markdown h1,
+.markdown-text .wmde-markdown h2,
+.markdown-text .wmde-markdown h3,
+.markdown-text .wmde-markdown h4 {
+  color: #fff;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 1.1em 0 0.45em;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.markdown-text .wmde-markdown > h1:first-child,
+.markdown-text .wmde-markdown > h2:first-child,
+.markdown-text .wmde-markdown > h3:first-child,
+.markdown-text .wmde-markdown > h4:first-child {
+  margin-top: 0;
+}
+
+.markdown-text .wmde-markdown ul,
+.markdown-text .wmde-markdown ol {
+  margin: 0 0 0.65em;
+  padding-left: 1.4em;
+}
+
+.markdown-text .wmde-markdown li + li {
+  margin-top: 0.2em;
+}
+
+.markdown-text .wmde-markdown code {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: var(--cosmic-accent-hover);
+  font-size: 0.92em;
+}
+
+.markdown-text .wmde-markdown pre code {
+  color: inherit;
+}
+
+.markdown-text .wmde-markdown blockquote {
+  color: var(--cosmic-text-muted);
+  border-left-color: var(--cosmic-border);
+}
+
+/* Custom scrollbar for sidebar panels */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.sidebar-scroll:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glossary term inline marker */
+.glossary-term {
+  background-color: rgba(99, 102, 241, 0.18); /* indigo-500 / 18% */
+  border-bottom: 2px dotted rgb(165 180 252); /* indigo-300 */
+  padding: 0 2px;
+  border-radius: 2px;
+  cursor: help;
+  transition: background-color 0.12s ease;
+}
+.glossary-term:hover {
+  background-color: rgba(99, 102, 241, 0.35);
+}

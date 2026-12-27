@@ -1,0 +1,13 @@
+{
+  "title": "Drive",
+  "tooltip": "Drive: {value}/100 • Streak: {streak}d",
+  "levels": {
+    "cold": "Cold",
+    "warm": "Warming up",
+    "hot": "On fire",
+    "blazing": "Blazing!"
+  },
+  "streakActive": "{days, plural, one {# day streak} other {# day streak}}",
+  "dayAbbr": "d",
+  "streakNone": "Start learning to build your drive"
+}

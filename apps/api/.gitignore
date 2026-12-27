@@ -1,0 +1,9 @@
+# deps
+node_modules/
+dist
+.env
+*.log
+.DS_Store
+
+# Cloud edition schema (symlink to cloud submodule)
+prisma/cloud.prisma

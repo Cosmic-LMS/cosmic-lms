@@ -1,0 +1,4 @@
+[test]
+preload = ["./tests/setup.ts"]
+ignore = ["tests/e2e/**", "**/*.spec.ts"]
+

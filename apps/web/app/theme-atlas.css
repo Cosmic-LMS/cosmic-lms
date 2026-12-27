@@ -1,0 +1,211 @@
+/*
+ * Light theme — "star atlas".
+ * Paper and navy ink, a faint coordinate grid, dawn nebulae and constellations
+ * drawn like a printed celestial chart. The palette remap that recolours the
+ * Tailwind classes lives in theme-light.css (generated).
+ *
+ * Gotcha: Tailwind v4 drops custom properties it never sees used. A variable
+ * referenced only from a JSX `style` prop vanishes from the light block —
+ * consume it through a class (fill-[var(--x)], bg-[var(--x)]) or from CSS.
+ */
+
+:root[data-theme='light'] {
+  --cosmic-ink: oklch(19% 0.045 275);
+  --cosmic-bg: oklch(97.2% 0.006 85);
+  --cosmic-bg-card: #fff;
+  --cosmic-bg-secondary: oklch(96.4% 0.008 275);
+  --cosmic-panel: oklch(97.6% 0.007 275);
+  --career-node-ring: #fff;
+  --career-node-locked: oklch(94% 0.012 275);
+  --career-node-locked-stroke: oklch(80% 0.02 275);
+  --cosmic-foreground: oklch(27% 0.045 275);
+  --cosmic-accent: #4f46e5;
+  --cosmic-accent-hover: #4338ca;
+  --cosmic-border: rgb(79 70 229 / 0.18);
+  --cosmic-glow: rgb(79 70 229 / 0.18);
+  --cosmic-text-muted: oklch(53% 0.03 275);
+  --cosmic-shadow: 0 1px 2px rgb(18 20 42 / 0.04), 0 8px 24px rgb(18 20 42 / 0.05);
+
+  /* Star field, two tiles of co-prime size so the repeat is hard to spot. */
+  --atlas-dust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='557' height='557'><g fill='%2312142a'><circle cx='41' cy='63' r='1' opacity='.32'/><circle cx='133' cy='22' r='.7' opacity='.25'/><circle cx='212' cy='121' r='1.3' opacity='.3'/><circle cx='318' cy='47' r='.8' opacity='.22'/><circle cx='402' cy='162' r='1.1' opacity='.28'/><circle cx='511' cy='88' r='.7' opacity='.22'/><circle cx='77' cy='241' r='.8' opacity='.25'/><circle cx='176' cy='302' r='1' opacity='.3'/><circle cx='289' cy='233' r='.7' opacity='.2'/><circle cx='371' cy='319' r='1.4' opacity='.26'/><circle cx='480' cy='268' r='.9' opacity='.26'/><circle cx='29' cy='402' r='1.2' opacity='.28'/><circle cx='141' cy='447' r='.7' opacity='.22'/><circle cx='251' cy='398' r='.9' opacity='.26'/><circle cx='338' cy='503' r='.8' opacity='.22'/><circle cx='447' cy='431' r='1.1' opacity='.3'/><circle cx='532' cy='520' r='.7' opacity='.2'/><circle cx='96' cy='531' r='.9' opacity='.24'/></g></svg>");
+  --atlas-charts: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1013' height='1013'><g stroke='%2312142a' stroke-width='.7' fill='none' opacity='.08'><path d='M118 164 L196 131 L262 176 L331 152 L388 214 L352 287'/><path d='M262 176 L281 248'/><path d='M676 612 L741 571 L822 598 L871 668 L812 731 L731 704 Z'/><path d='M871 668 L948 690'/><circle cx='560' cy='380' r='46' stroke-dasharray='2 5'/></g><g fill='%2312142a' opacity='.3'><circle cx='118' cy='164' r='2'/><circle cx='196' cy='131' r='2.6'/><circle cx='262' cy='176' r='1.8'/><circle cx='331' cy='152' r='2.2'/><circle cx='388' cy='214' r='1.6'/><circle cx='352' cy='287' r='2'/><circle cx='281' cy='248' r='1.5'/><circle cx='676' cy='612' r='2'/><circle cx='741' cy='571' r='1.6'/><circle cx='822' cy='598' r='2.6'/><circle cx='871' cy='668' r='2'/><circle cx='812' cy='731' r='1.7'/><circle cx='731' cy='704' r='2.1'/><circle cx='948' cy='690' r='1.5'/><circle cx='560' cy='380' r='3'/></g></svg>");
+  /* Sparkles live on their own layer so they can twinkle without repainting the chart. */
+  --atlas-sparkles: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1013' height='1013'><g fill='%234f46e5' opacity='.5'><path d='M196 119 Q196 131 208 131 Q196 131 196 143 Q196 131 184 131 Q196 131 196 119 Z'/><path d='M822 586 Q822 598 834 598 Q822 598 822 610 Q822 598 810 598 Q822 598 822 586 Z'/><path d='M462 842 Q462 851 471 851 Q462 851 462 860 Q462 851 453 851 Q462 851 462 842 Z'/><path d='M74 724 Q74 731 81 731 Q74 731 74 738 Q74 731 67 731 Q74 731 74 724 Z'/></g></svg>");
+}
+
+/* ---------- Page sky ---------- */
+
+/* Element defaults stay in the base layer so utility classes still win. */
+@layer base {
+  /* Inter 300 reads too thin as dark ink on paper. */
+  [data-theme='light'] body {
+    font-weight: 400;
+  }
+
+  [data-theme='light'] :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 500;
+  }
+
+  /* The dark theme's nebula overlay sits above the content; the atlas sky is
+     painted underneath it instead, on .cosmic-sky roots. */
+  [data-theme='light'] body::before {
+    display: none;
+  }
+
+  /* Cards float on paper with a soft shadow (shadow-* utilities still win). */
+  [data-theme='light'] .bg-\[var\(--cosmic-bg-card\)\] {
+    box-shadow: var(--cosmic-shadow);
+  }
+}
+
+[data-theme='light'] body {
+  background:
+    var(--atlas-charts) 0 0 / 1013px 1013px,
+    var(--atlas-sparkles) 0 0 / 1013px 1013px,
+    var(--atlas-sky);
+  background-attachment: fixed;
+}
+
+/* App pages: the charts float on their own layers above the sky (see below). */
+[data-theme='light'] .cosmic-sky {
+  isolation: isolate;
+  background: var(--atlas-sky);
+  background-attachment: fixed;
+}
+
+:root[data-theme='light'] {
+  --atlas-sky:
+    var(--atlas-dust) 0 0 / 557px 557px,
+    linear-gradient(rgb(18 20 42 / 0.035) 1px, transparent 1px) 0 0 / 88px 88px,
+    linear-gradient(90deg, rgb(18 20 42 / 0.035) 1px, transparent 1px) 0 0 / 88px 88px,
+    radial-gradient(ellipse 55% 45% at 12% 0%, rgb(99 102 241 / 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 92% 6%, rgb(251 191 36 / 0.08), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 88% 100%, rgb(236 72 153 / 0.07), transparent 70%),
+    var(--cosmic-bg);
+}
+
+/* The chart sways a few dozen pixels and its sparkles breathe, so the sky
+   feels alive without pulling the eye. Only transform/opacity animate, so the
+   layers stay on the compositor; the 80px slack keeps the edges covered. */
+[data-theme='light'] .cosmic-sky::before,
+[data-theme='light'] .cosmic-sky::after {
+  content: '';
+  position: fixed;
+  inset: -80px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--atlas-charts) 0 0 / 1013px 1013px;
+  animation: atlas-sway 90s ease-in-out infinite alternate;
+}
+
+[data-theme='light'] .cosmic-sky::after {
+  background: var(--atlas-sparkles) 0 0 / 1013px 1013px;
+  animation:
+    atlas-sway 90s ease-in-out infinite alternate,
+    atlas-twinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes atlas-sway {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(56px, 36px, 0); }
+}
+
+@keyframes atlas-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='light'] .cosmic-sky::before,
+  [data-theme='light'] .cosmic-sky::after {
+    animation: none;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Dark islands (video player, code blocks) get the dark palette back from
+   theme-light.css, but the --cosmic-* surface tokens are fixed at :root in this
+   file, so restore them too — otherwise e.g. the player's settings menu is a
+   white panel with light text. Values mirror :root in globals.css. */
+[data-theme='light'] .cosmic-night {
+  --cosmic-bg: var(--color-slate-950);
+  --cosmic-bg-card: var(--color-slate-900);
+  --cosmic-bg-secondary: #141420;
+  --cosmic-panel: #0d1117;
+  --cosmic-foreground: #e8e8f0;
+  --cosmic-border: rgb(99 102 241 / 0.2);
+  --cosmic-text-muted: #9ca3af;
+}
+
+/* "Lesson stand" CTA cards are authored HTML with inline colours picked for the
+   dark theme; inline styles only yield to !important. */
+[data-theme='light'] [data-cta] {
+  border-color: rgb(79 70 229 / 0.22) !important;
+  background: rgb(79 70 229 / 0.05) !important;
+}
+[data-theme='light'] [data-cta] [style*='#a5b4fc'] {
+  color: var(--cosmic-accent) !important;
+}
+[data-theme='light'] [data-cta] [style*='#c7d2fe'] {
+  color: var(--cosmic-accent-hover) !important;
+}
+[data-theme='light'] [data-cta] [style*='#e2e8f0'] {
+  color: var(--cosmic-foreground) !important;
+}
+
+[data-theme='light'] ::selection {
+  background: rgb(79 70 229 / 0.18);
+}
+
+[data-theme='light'] .glass-effect {
+  background: rgb(255 255 255 / 0.7);
+  border-color: rgb(18 20 42 / 0.08);
+}
+
+[data-theme='light'] .sidebar-scroll {
+  scrollbar-color: rgb(18 20 42 / 0.12) transparent;
+}
+[data-theme='light'] .sidebar-scroll:hover {
+  scrollbar-color: rgb(18 20 42 / 0.22) transparent;
+}
+[data-theme='light'] .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(18 20 42 / 0.12);
+}
+[data-theme='light'] .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgb(18 20 42 / 0.22);
+}
+
+/* ---------- Markdown & editors ---------- */
+
+[data-theme='light'] .markdown-text .wmde-markdown h1,
+[data-theme='light'] .markdown-text .wmde-markdown h2,
+[data-theme='light'] .markdown-text .wmde-markdown h3,
+[data-theme='light'] .markdown-text .wmde-markdown h4 {
+  color: var(--cosmic-ink);
+}
+
+[data-theme='light'] .markdown-text .wmde-markdown code {
+  background-color: rgb(79 70 229 / 0.08);
+}
+
+[data-theme='light'] .comment-editor .w-md-editor-toolbar {
+  border-bottom-color: rgb(18 20 42 / 0.08);
+}
+[data-theme='light'] .comment-editor .w-md-editor-toolbar li > button:hover,
+[data-theme='light'] .comment-editor .w-md-editor-toolbar li.active > button {
+  color: var(--cosmic-ink);
+  background-color: rgb(18 20 42 / 0.06);
+}
+[data-theme='light'] .comment-editor .w-md-editor-preview {
+  background-color: var(--cosmic-bg-secondary);
+  box-shadow: inset 1px 0 0 0 rgb(18 20 42 / 0.08);
+}
+
+[data-theme='light'] .glossary-term {
+  background-color: rgb(79 70 229 / 0.1);
+  border-bottom-color: #6366f1;
+}
+[data-theme='light'] .glossary-term:hover {
+  background-color: rgb(79 70 229 / 0.2);
+}

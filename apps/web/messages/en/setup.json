@@ -1,0 +1,66 @@
+{
+  "title": "System Setup",
+  "subtitle": "Initialize your CosmicLMS instance",
+  "checkingStatus": "Checking system status...",
+  "status": {
+    "noConnection": {
+      "title": "Database Connection Failed",
+      "description": "Check your DATABASE_URL environment variable"
+    },
+    "noTables": {
+      "title": "Database Not Initialized",
+      "description": "Database tables need to be created"
+    },
+    "noTenant": {
+      "title": "School Not Created",
+      "description": "Initialize your school to continue"
+    },
+    "noStaff": {
+      "title": "Ready for Registration",
+      "description": "Create your administrator account"
+    },
+    "ready": {
+      "title": "System Ready",
+      "description": "Your LMS is fully configured"
+    }
+  },
+  "steps": {
+    "database": {
+      "title": "Database Structure",
+      "description": "Create tables and indexes"
+    },
+    "school": {
+      "title": "Initialize School",
+      "description": "Create default tenant"
+    },
+    "admin": {
+      "title": "Create Admin",
+      "description": "Register first administrator"
+    }
+  },
+  "form": {
+    "configureSchool": "Configure Your School",
+    "schoolName": "School Name",
+    "schoolNamePlaceholder": "My Awesome School",
+    "tagline": "Tagline (optional)",
+    "taglinePlaceholder": "Learn something new every day"
+  },
+  "buttons": {
+    "retryConnection": "Retry Connection",
+    "prepareDatabase": "Prepare Database",
+    "initializeSchool": "Initialize School"
+  },
+  "loading": {
+    "creatingDatabase": "Creating database structure...",
+    "initializingSchool": "Initializing school..."
+  },
+  "success": {
+    "databaseCreated": "Database structure created successfully!",
+    "schoolInitialized": "School initialized successfully!"
+  },
+  "errors": {
+    "connectionFailed": "Cannot connect to database. Please check your DATABASE_URL configuration.",
+    "migrationFailed": "Migration failed",
+    "initializationFailed": "Initialization failed"
+  }
+}

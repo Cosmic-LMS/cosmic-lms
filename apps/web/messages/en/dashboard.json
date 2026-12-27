@@ -1,0 +1,59 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Overview of your learning progress and active courses.",
+  "signOut": "Sign out",
+  "inProgress": "In Progress",
+  "progress": "Progress",
+  "resumeLearning": "Resume Learning",
+  "noActiveCourses": "No active courses",
+  "startNewJourney": "Start a new learning journey today.",
+  "exploreCourses": "Explore Courses",
+  "learningActivity": "Learning Activity",
+  "thisWeek": "This Week",
+  "lastWeek": "Last Week",
+  "weeklyGoal": "Weekly Goal",
+  "myCourses": "My Courses",
+  "viewAll": "View All",
+  "of": "of",
+  "accessibleLessons": "Accessible lessons",
+  "completedLessons": "Completed lessons",
+  "overallProgressLessons": "Overall progress (lessons)",
+  "lessonsCompletedShort": "lessons learned",
+  "legendCompleted": "Done",
+  "legendAvailable": "Available lessons",
+  "legendLocked": "Locked lessons",
+  "progressEmptyState": {
+    "title": "Your statistics",
+    "description": "Progress will appear here once courses are added"
+  },
+  "accessibleCoursesSuffix": "in {count, plural, one {# course} other {# courses}}",
+  "allProfessions": "All Professions",
+  "loadError": "Failed to load courses",
+  "loadErrorDescription": "An error occurred while loading data. Try refreshing the page.",
+  "retry": "Try again",
+  "emptyStates": {
+    "staff": {
+      "noCourses": {
+        "title": "Courses will appear here",
+        "description": "When you create courses in the editor, they will appear here. Get started by adding your first course.",
+        "action": "Go to Editor"
+      },
+      "dashboard": {
+        "title": "Your course could be here",
+        "description": "This block shows the most recent active course. Create your first course to see it here.",
+        "action": "Create course",
+        "badge": "Active course"
+      }
+    },
+    "student": {
+      "noCourses": {
+        "title": "Courses coming soon",
+        "description": "Once your instructors add learning materials, you'll see them here."
+      },
+      "noActiveCourse": {
+        "title": "Your active course will appear here",
+        "description": "Enroll in a course to start learning and track your progress."
+      }
+    }
+  }
+}

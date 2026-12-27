@@ -1,0 +1,170 @@
+{
+  "selectionReport": "Report a problem",
+  "page": {
+    "title": "Feedback",
+    "subtitle": "Student reactions on lessons and NPS for sections and courses.",
+    "loading": "Loading…"
+  },
+  "tabs": {
+    "inbox": "Inbox",
+    "lessons": "Lessons",
+    "modules": "Sections",
+    "courses": "Courses",
+    "tutor": "Tutor"
+  },
+  "lessonRating": {
+    "prompt": "Reaction to this lesson?",
+    "promptHint": "Optional",
+    "submitted": "Thanks for your reaction!",
+    "change": "Change",
+    "yourReaction": "Your reaction",
+    "reactions": {
+      "fire": "Fire",
+      "ok": "OK",
+      "boring": "Boring",
+      "hard": "Hard",
+      "broken": "Broken"
+    },
+    "followUp": {
+      "boring": {
+        "title": "What was boring?",
+        "placeholder": "A few words (optional)"
+      },
+      "hard": {
+        "title": "What was hard?",
+        "placeholder": "Tell us more (optional)"
+      }
+    },
+    "buttons": {
+      "send": "Send",
+      "skip": "Skip"
+    },
+    "errors": {
+      "saveFailed": "Could not save your reaction"
+    }
+  },
+  "moduleFeedback": {
+    "title": "Section “{title}” complete!",
+    "subtitle": "Share your impressions — it helps improve the course for other students.",
+    "npsQuestion": "How useful was this section?",
+    "npsLow": "not at all",
+    "npsHigh": "super useful",
+    "tagsQuestion": "What can be improved?",
+    "tagsHint": "Pick anything that fits",
+    "tags": {
+      "too_hard": "Too hard",
+      "too_easy": "Too easy",
+      "not_enough_practice": "Not enough practice",
+      "not_enough_theory": "Not enough theory",
+      "all_good": "All good"
+    },
+    "commentLabel": "Anything to add?",
+    "commentPlaceholder": "Optional",
+    "buttons": {
+      "later": "Not now",
+      "submit": "Send"
+    },
+    "submitted": "Thanks for the feedback!",
+    "errors": {
+      "saveFailed": "Could not send the response"
+    }
+  },
+  "inbox": {
+    "tabLabel": "Inbox",
+    "empty": "No feedback for current filters.",
+    "loadMore": "Load more",
+    "loading": "Loading…",
+    "saveFailed": "Failed to save",
+    "filters": {
+      "status": "Status",
+      "targetType": "Type",
+      "all": "All"
+    },
+    "sections": {
+      "withComment": "With comments",
+      "withoutComment": "Without comments"
+    },
+    "score": "Score {value}/10",
+    "targetTypes": {
+      "lesson": "Lesson",
+      "section": "Section",
+      "course": "Course"
+    },
+    "statuses": {
+      "new": "New",
+      "reviewed": "Reviewed",
+      "action_needed": "Action needed",
+      "resolved": "Resolved",
+      "wont_fix": "Won't fix"
+    },
+    "columns": {
+      "target": "Target",
+      "student": "Student",
+      "signal": "Reaction / NPS",
+      "comment": "Comment",
+      "status": "Status",
+      "note": "Note"
+    },
+    "notePlaceholder": "Reviewer note",
+    "saveNote": "Save note",
+    "saved": "Saved",
+    "updatedAfterReview": "Updated after review",
+    "reviewedBy": "{name} · {date}",
+    "actions": {
+      "markReviewed": "Reviewed",
+      "markActionNeeded": "Action needed",
+      "markResolved": "Resolved",
+      "markWontFix": "Won't fix"
+    }
+  },
+  "lessonAggregates": {
+    "hotSpot": "Hot spot",
+    "avgScore": "Avg score",
+    "scoreLabel": "Score {value}"
+  },
+  "courseFeedback": {
+    "title": "Course “{title}” complete! 🎉",
+    "subtitle": "You finished the whole course. Share your honest impressions — it helps us improve it for the next students.",
+    "npsQuestion": "How likely are you to recommend this course to a friend?",
+    "npsLow": "not at all",
+    "npsHigh": "definitely",
+    "prosQuestion": "What worked well?",
+    "prosHint": "Pick anything that fits",
+    "consQuestion": "What could be better?",
+    "consHint": "Pick anything that fits",
+    "pros": {
+      "structure_clear": "Clear structure",
+      "balance_good": "Good balance of theory and practice",
+      "tasks_interesting": "Interesting tasks",
+      "support_great": "Great author support",
+      "career_useful": "Useful for my career",
+      "inspired_to_continue": "Made me want to keep learning"
+    },
+    "cons": {
+      "more_practice_needed": "Not enough practice",
+      "more_theory_needed": "Not enough theory",
+      "too_hard": "Too hard",
+      "too_easy": "Too easy",
+      "structure_confusing": "Confusing structure",
+      "tasks_boring": "Boring tasks"
+    },
+    "nextQuestion": "Do you know what to study next?",
+    "next": {
+      "label": "Next steps",
+      "clear": "Yes, it's clear",
+      "unsure": "Roughly",
+      "lost": "Not yet"
+    },
+    "commentLabel": "What would you improve? Anything missing?",
+    "commentPlaceholder": "Optional, but very helpful",
+    "commentPrivacy": "Your comment isn't public — only the course team sees it",
+    "buttons": {
+      "later": "Not now",
+      "submit": "Send"
+    },
+    "submitted": "Thanks for the feedback!",
+    "errors": {
+      "saveFailed": "Could not send the response"
+    }
+  }
+}

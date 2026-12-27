@@ -1,0 +1,23 @@
+{
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "tryAgain": "Try Again",
+    "goToDashboard": "Go to Dashboard",
+    "contactSupport": "If this problem persists, please contact support.",
+    "errorId": "Error ID: {digest}"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "goToDashboard": "Go to Dashboard"
+  },
+  "criticalError": {
+    "title": "Critical Error",
+    "description": "The application encountered a critical error and cannot continue.",
+    "reloadApp": "Reload Application",
+    "returnToHome": "Return to Home",
+    "errorReference": "Error Reference: {digest}"
+  }
+}

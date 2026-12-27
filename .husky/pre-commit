@@ -1,0 +1,18 @@
+#!/bin/sh
+# Pre-commit hook to prevent accidental commits of cloud code to main repository
+
+# Verify no cloud code is being committed to main repo
+if git diff --cached --name-only | grep -E "^cloud/"; then
+  echo "❌ ERROR: Cannot commit cloud/ files to main repository"
+  echo "Cloud code must be committed in the cloud submodule separately"
+  echo ""
+  echo "To commit cloud changes:"
+  echo "  cd cloud/"
+  echo "  git add ."
+  echo "  git commit -m \"your message\""
+  echo "  git push"
+  exit 1
+fi
+
+# Success
+exit 0

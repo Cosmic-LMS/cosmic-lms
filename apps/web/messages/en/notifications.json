@@ -1,0 +1,27 @@
+{
+  "title": "Notifications",
+  "empty": "No notifications yet",
+  "count": "{count} new",
+  "viewAll": "View all homework",
+  "markAllRead": "Mark all as read",
+  "justNow": "Just now",
+  "minutesAgo": "{count}m ago",
+  "hoursAgo": "{count}h ago",
+  "daysAgo": "{count}d ago",
+  "telegramPromo": {
+    "title": "Connect Telegram",
+    "message": "Get homework notifications straight to your bot"
+  },
+  "homework": {
+    "reworkTitle": "Revision required",
+    "reworkMessage": "\"{projectTitle}\" needs improvements",
+    "passedTitle": "Homework passed!",
+    "passedMessage": "\"{projectTitle}\" - {score}%",
+    "failedTitle": "Homework not passed",
+    "failedMessage": "\"{projectTitle}\" - {score}%"
+  },
+  "announcement": {
+    "cta": "Learn more",
+    "dismiss": "Dismiss"
+  }
+}

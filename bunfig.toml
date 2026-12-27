@@ -1,0 +1,2 @@
+[test]
+ignore = ["**/e2e/**", "**/*.spec.ts", "**/*.playwright.ts"]

@@ -1,0 +1,46 @@
+---
+title: "Cosmic LMS documentation"
+description: "Guides for running an online school on Cosmic LMS, in the cloud or on your own server."
+template: splash
+hero:
+  tagline: Open-core learning platform for online schools. Build courses, run homework review, track progress and issue certificates.
+  actions:
+    - text: Create a school
+      link: /getting-started/quick-start-cloud/
+      icon: right-arrow
+    - text: Self-host with Docker
+      link: /self-hosting/docker/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Getting started" icon="rocket">
+    Publish your first lesson, invite students, and see how Cloud differs from the self-hosted Community Edition.
+    [What is Cosmic LMS](/getting-started/what-is-cosmic-lms/)
+  </Card>
+  <Card title="Teachers and school owners" icon="pencil">
+    Courses, lessons, content blocks, tests, homework review, students, certificates and school settings.
+    [Open the guide](/guide/creating-a-school/)
+  </Card>
+  <Card title="Students" icon="open-book">
+    Join a school, take lessons, submit homework and earn certificates.
+    [Student guide](/students/student-guide/)
+  </Card>
+  <Card title="Self-hosting" icon="seti:docker">
+    Docker Compose, environment variables, reverse proxy, upgrades, backups and troubleshooting.
+    [Deploy it](/self-hosting/docker/)
+  </Card>
+  <Card title="Developers" icon="seti:json">
+    Architecture, the plugin system, REST API with API keys, OpenAPI spec and how to contribute.
+    [Architecture](/developers/architecture/)
+  </Card>
+  <Card title="Legal and security" icon="approve-check">
+    GNU AGPL v3.0 summary, trademark policy and how to report a vulnerability.
+    [License](/legal/license/)
+  </Card>
+</CardGrid>
+
+Live product: [cosmiclms.app](https://cosmiclms.app) · Application: [app.cosmiclms.app](https://app.cosmiclms.app)

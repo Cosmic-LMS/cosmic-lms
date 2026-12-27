@@ -1,0 +1,4 @@
+# Lets `docker compose up` work from the repository root.
+# The services live in docker/docker-compose.community.yml.
+include:
+  - docker/docker-compose.community.yml

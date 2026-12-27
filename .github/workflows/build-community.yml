@@ -1,0 +1,154 @@
+name: Build Community Edition
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  release:
+    types: [published]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-community
+
+jobs:
+  # Scan the full history for leaked secrets (config: .gitleaks.toml)
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # gitleaks-action@v2 requires a paid license for organizations; the CLI is free.
+      - name: gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --config .gitleaks.toml --redact --no-banner
+
+  # Verify no cloud code is committed
+  verify-community:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify no cloud code in repository
+        run: |
+          if [ -d "cloud" ] && [ "$(git ls-files cloud/)" ]; then
+            echo "❌ ERROR: Cloud directory contains tracked files"
+            echo "Cloud code should not be committed to the main repository"
+            exit 1
+          fi
+          echo "✅ No cloud code found in repository"
+
+  # Build and test community edition
+  build-community:
+    runs-on: ubuntu-latest
+    needs: verify-community
+    permissions:
+      contents: read
+      packages: write
+
+    strategy:
+      matrix:
+        target: [api, web]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.target }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix=community-
+            type=raw,value=community-latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./docker/Dockerfile.community
+          target: ${{ matrix.target }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            CLOUD_EDITION=false
+
+  # Run tests on community edition
+  test-community:
+    runs-on: ubuntu-latest
+    needs: verify-community
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: cosmic_lms_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Create community stubs for private modules
+        run: bash scripts/setup-community.sh
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Run type check
+        run: bun run check-types
+
+      - name: Run linter
+        run: bun run lint
+
+      - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/cosmic_lms_test
+        run: bun run --cwd apps/api db:generate
+
+      - name: Run API unit tests
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/cosmic_lms_test
+          TEST_DATABASE_URL: postgresql://test:test@localhost:5432/cosmic_lms_test
+          JWT_SECRET: test-secret-key-at-least-32-characters-long
+          CLOUD_EDITION: false
+          PORT: 5001
+          ALLOWED_ORIGINS: http://localhost:3000
+        run: bun run --cwd apps/api test:unit
+
+      - name: Run web unit tests
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:5001
+        run: bun run --cwd apps/web test:unit

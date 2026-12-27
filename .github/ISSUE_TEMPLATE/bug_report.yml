@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a security problem? Please do not open an issue. Follow the [security policy](https://github.com/Cosmic-LMS/cosmic-lms/blob/main/docs/SECURITY.md) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got. Leave out passwords, keys and student data.
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Community Edition, self-hosted
+        - Cosmic Cloud
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Commit hash or image tag, if you host it yourself
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: shell

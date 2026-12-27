@@ -1,0 +1,46 @@
+---
+title: "Документация Cosmic LMS"
+description: "Руководства по запуску онлайн-школы на Cosmic LMS в облаке или на собственном сервере."
+template: splash
+hero:
+  tagline: Open-core платформа для онлайн-школ. Курсы, проверка домашних заданий, прогресс студентов и сертификаты.
+  actions:
+    - text: Создать школу
+      link: /ru/getting-started/quick-start-cloud/
+      icon: right-arrow
+    - text: Развернуть через Docker
+      link: /ru/self-hosting/docker/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Начало работы" icon="rocket">
+    Как опубликовать первый урок, пригласить студентов и чем Cloud отличается от Community Edition на своём сервере.
+    [Что такое Cosmic LMS](/ru/getting-started/what-is-cosmic-lms/)
+  </Card>
+  <Card title="Владельцам школ и преподавателям" icon="pencil">
+    Курсы, уроки, контент-блоки, тесты, проверка домашних заданий, студенты, сертификаты и настройки школы.
+    [Открыть руководство](/ru/guide/creating-a-school/)
+  </Card>
+  <Card title="Студентам" icon="open-book">
+    Как вступить в школу, проходить уроки, сдавать домашние задания и получать сертификаты.
+    [Руководство студента](/ru/students/student-guide/)
+  </Card>
+  <Card title="Самостоятельный хостинг" icon="seti:docker">
+    Docker Compose, переменные окружения, reverse proxy, обновление, резервные копии и решение проблем.
+    [Развернуть](/ru/self-hosting/docker/)
+  </Card>
+  <Card title="Разработчикам" icon="seti:json">
+    Архитектура, система плагинов, REST API с API-ключами, спецификация OpenAPI и участие в разработке.
+    [Архитектура](/ru/developers/architecture/)
+  </Card>
+  <Card title="Лицензия и безопасность" icon="approve-check">
+    Краткое описание GNU AGPL v3.0, правила использования названия и порядок сообщения об уязвимостях.
+    [Лицензия](/ru/legal/license/)
+  </Card>
+</CardGrid>
+
+Продукт: [cosmiclms.app](https://cosmiclms.app) · Приложение: [app.cosmiclms.app](https://app.cosmiclms.app)

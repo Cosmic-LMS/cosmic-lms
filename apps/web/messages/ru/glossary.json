@@ -1,0 +1,22 @@
+{
+  "title": "Глоссарий",
+  "subtitle": "Справочник терминов профессии",
+  "searchPlaceholder": "Поиск терминов…",
+  "allCourses": "Все курсы",
+  "general": "Общие",
+  "empty": "В этой профессии пока нет терминов",
+  "emptyFiltered": "По вашему запросу ничего не найдено",
+  "termsCount": "{count, plural, one {# термин} few {# термина} other {# терминов}}",
+  "readMore": "Читать полностью",
+  "back": "← К списку",
+  "breadcrumbProfession": "Профессия",
+  "breadcrumbGlossary": "Глоссарий",
+  "linkedCoursesTitle": "Встречается в курсах",
+  "selectProfessionLabel": "Профессия",
+  "noProfessions": "Профессии не найдены",
+  "termNotFound": "Термин не найден",
+  "tooltip": {
+    "loading": "Загрузка…",
+    "readMore": "Читать подробнее →"
+  }
+}

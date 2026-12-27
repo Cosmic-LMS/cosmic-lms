@@ -1,0 +1,13 @@
+{
+  "title": "Драйв",
+  "tooltip": "Драйв: {value}/100 • Серия: {streak} д.",
+  "levels": {
+    "cold": "Холодно",
+    "warm": "Разогрев",
+    "hot": "В ударе",
+    "blazing": "Максимум!"
+  },
+  "streakActive": "{days, plural, one {# день подряд} few {# дня подряд} many {# дней подряд} other {# дней подряд}}",
+  "dayAbbr": "д",
+  "streakNone": "Начни учиться, чтобы набрать драйв"
+}

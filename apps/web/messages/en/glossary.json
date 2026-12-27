@@ -1,0 +1,22 @@
+{
+  "title": "Glossary",
+  "subtitle": "Reference of profession terms",
+  "searchPlaceholder": "Search terms…",
+  "allCourses": "All courses",
+  "general": "General",
+  "empty": "No terms yet in this profession",
+  "emptyFiltered": "No terms match your filters",
+  "termsCount": "{count, plural, one {# term} other {# terms}}",
+  "readMore": "Read more",
+  "back": "← Back to list",
+  "breadcrumbProfession": "Profession",
+  "breadcrumbGlossary": "Glossary",
+  "linkedCoursesTitle": "Featured in courses",
+  "selectProfessionLabel": "Profession",
+  "noProfessions": "No professions found",
+  "termNotFound": "Term not found",
+  "tooltip": {
+    "loading": "Loading…",
+    "readMore": "Read more →"
+  }
+}

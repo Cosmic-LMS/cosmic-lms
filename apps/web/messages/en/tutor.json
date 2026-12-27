@@ -1,0 +1,39 @@
+{
+  "tutor": {
+    "title": "Assistant",
+    "greeting": "Hi! I'm your personal assistant. Ask me any question about the lesson — I'll help you understand.",
+    "placeholder": "Ask a question about the lesson...",
+    "send": "Send",
+    "analyzing": "Thinking...",
+    "newChat": "New chat",
+    "history": "History",
+    "disclaimer": "Your personal learning assistant",
+    "avatarUrl": "",
+    "noConversations": "No previous conversations",
+    "tabAssistant": "Assistant",
+    "tabSupport": "Support",
+    "supportSubtitle": "We usually reply within a few minutes",
+    "telegramUrl": "",
+    "telegramHandle": "",
+    "vkUrl": "",
+    "vkLabel": "",
+    "supportPlaceholder": "Write a message...",
+    "supportGreeting": "Write to us — we usually reply within a few minutes.",
+    "supportSending": "Sending...",
+    "supportChoose": "Choose a contact method",
+    "supportChatHere": "Write here",
+    "supportChatHereDesc": "Chat with support right in the app",
+    "supportImageOnly": "Only images can be attached",
+    "supportImageFormat": "That format isn't supported. Use JPG, PNG, WEBP or GIF.",
+    "supportImageTooLarge": "File too large (10MB max)",
+    "supportSendFailed": "Could not send. Please try again.",
+    "supportImageExpired": "This attachment has expired",
+    "errors": {
+      "overloaded": "Service is temporarily overloaded. Please try again in a couple of minutes.",
+      "auth": "Authentication error.",
+      "network": "Could not connect. Check your internet.",
+      "empty": "Could not get a response. Try rephrasing.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  }
+}

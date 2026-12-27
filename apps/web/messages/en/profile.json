@@ -1,0 +1,13 @@
+{
+  "title": "Profile & Stats",
+  "settings": "Settings",
+  "coursesCompleted": "Courses Completed",
+  "totalXP": "Total XP",
+  "lessonsCompleted": "Lessons Completed",
+  "learningHeatmap": "Learning Heatmap",
+  "less": "Less",
+  "more": "More",
+  "courseProgress": "Course Progress",
+  "lessonsCount": "{count, plural, one {# lesson} other {# lessons}}",
+  "activeDaysCount": "{count, plural, one {# active day} other {# active days}}"
+}

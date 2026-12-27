@@ -1,0 +1,23 @@
+{
+  "dashboard": "Dashboard",
+  "exploreLibrary": "Explore Library",
+  "myCourses": "My Courses",
+  "profileStats": "Profile & Stats",
+  "learning": "Learning",
+  "createCourse": "Create Course",
+  "teaching": "Teaching",
+  "courseEditor": "Course Editor",
+  "administration": "Administration",
+  "schoolSettings": "School Settings",
+  "billing": "Billing & Usage",
+  "homework": "Homework",
+  "reviewAssignments": "Review Assignments",
+  "careerPath": "Career Path",
+  "glossary": "Glossary",
+  "enrollments": "Student Enrollments",
+  "studentManagement": "Student Management",
+  "schoolAnalytics": "School Analytics",
+  "feedback": "Feedback",
+  "collapseSidebar": "Collapse sidebar",
+  "expandSidebar": "Expand sidebar"
+}

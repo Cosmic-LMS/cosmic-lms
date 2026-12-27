@@ -1,0 +1,60 @@
+{
+  "title": "Аналитика школы",
+  "subtitle": "Сводная статистика и метрики по студентам и курсам",
+  "overview": {
+    "totalStudents": "Всего студентов",
+    "activeStudents": "Активных студентов",
+    "last30Days": "за последние 30 дней",
+    "totalEnrollments": "Всего записей на курсы",
+    "completionRate": "Процент завершения"
+  },
+  "trends": {
+    "title": "Тренды",
+    "newStudents": "Новых за 30 дней",
+    "enrollments": "Новых записей на курсы",
+    "completions": "Завершений за 30 дней"
+  },
+  "segments": {
+    "title": "Сегменты студентов",
+    "active": "Активные (7 дней)",
+    "atRisk": "Снизили активность (14-30 дней)",
+    "inactive": "Неактивные (>30 дней)",
+    "completed": "Есть завершённые курсы"
+  },
+  "needsAttention": {
+    "title": "Застряли на курсе",
+    "noStudents": "Нет застрявших студентов",
+    "never": "Никогда",
+    "stuckAt": "Застрял на {progress}%"
+  },
+  "courses": {
+    "title": "Статистика по курсам",
+    "noCourses": "Нет курсов",
+    "name": "Название курса",
+    "enrolled": "Записано",
+    "active": "Активных",
+    "completed": "Завершили",
+    "avgProgress": "Средний прогресс"
+  },
+  "tutor": {
+    "title": "AI-тьютор: явный фидбек",
+    "conversations": "Разговоров",
+    "feedbackRate": "Доля с фидбеком",
+    "helpfulShare": "Полезных",
+    "notHelpful": "Не помогли",
+    "weeklyTitle": "По неделям",
+    "week": "Неделя",
+    "feedbackShort": "Фидбек",
+    "helpfulShort": "Полезно",
+    "reasonsTitle": "Причины 👎",
+    "reasonsEmpty": "Пока нет негативных оценок",
+    "reasons": {
+      "not_understood": "Не понял ответ",
+      "wrong_question": "Ответил не на мой вопрос",
+      "too_generic": "Слишком общий ответ",
+      "too_long": "Слишком длинный",
+      "other": "Другое",
+      "unspecified": "Без причины (старые записи)"
+    }
+  }
+}

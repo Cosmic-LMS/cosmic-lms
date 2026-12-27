@@ -1,0 +1,21 @@
+{
+  "title": "Записи студентов",
+  "subtitle": "Запишите студентов на курсы",
+  "noStudentSelected": "Выберите студента для начала",
+  "searchPlaceholder": "Поиск по email или имени...",
+  "changeStudent": "Сменить",
+  "noCoursesAvailable": "Все курсы уже доступны этому студенту",
+  "noEnrollments": "У студента нет активных записей",
+  "confirmDelete": "Удалить запись на курс \"{course}\"?",
+  "errorLoading": "Ошибка загрузки данных",
+  "progress": "Прогресс",
+  "delete": "Удалить запись",
+  "availableCourses": "Доступные курсы",
+  "currentEnrollments": "Текущие записи",
+  "loadingCourses": "Загрузка курсов...",
+  "loadingEnrollments": "Загрузка записей...",
+  "enrolling": "Запись в курсы...",
+  "enrollButtonCount": "Записать на {count} курс{count, plural, one {} other {а}}",
+  "successCreated": "Успешно записаны на {count} курс{count, plural, one {} other {а}}",
+  "successSkipped": "Пропущено {count} курс{count, plural, one {} other {а}} (уже записаны)"
+}

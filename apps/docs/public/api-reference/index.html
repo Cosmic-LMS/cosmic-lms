@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cosmic LMS API reference</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css"
+    />
+    <style>
+      body { margin: 0; }
+      .back { padding: 12px 20px; font: 14px system-ui, sans-serif; background: #2a1f5c; }
+      .back a { color: #c9bcff; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="back"><a href="/developers/openapi/">&larr; Back to documentation</a></div>
+    <div id="swagger-ui"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js"></script>
+    <script>
+      window.ui = SwaggerUIBundle({
+        url: '/openapi.json',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        // The spec describes a self-hosted API: "Try it out" needs your own server URL.
+        tryItOutEnabled: false,
+      });
+    </script>
+  </body>
+</html>

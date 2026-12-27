@@ -1,0 +1,112 @@
+# ==============================================================================
+# Community Edition Dockerfile
+#
+# Optimized multi-stage build:
+#   - Single dependency install (shared between API and Web)
+#   - AI stubs created once and reused
+#   - Next.js standalone output (minimal image, no full node_modules)
+#   - API and Web build in parallel (Docker BuildKit)
+#
+# Build targets:
+#   docker build --target api -f docker/Dockerfile.community .
+#   docker build --target web -f docker/Dockerfile.community .
+# ==============================================================================
+
+FROM oven/bun:1.4.4 AS base
+WORKDIR /app
+
+# ==============================================================================
+# Stage 1: Prune monorepo for api and web only
+# ==============================================================================
+FROM base AS pruner
+
+RUN bun add -g turbo
+COPY . .
+RUN turbo prune api web --docker
+
+# ==============================================================================
+# Stage 2: Install dependencies + create AI stubs (shared)
+# ==============================================================================
+FROM base AS deps
+
+# Copy pruned package manifests
+COPY --from=pruner /app/out/json/ .
+
+# Materialize stubs for the private modules (packages/ai, packages/internal).
+# Single source of truth — same script used by CI and local community clones.
+COPY scripts/setup-community.sh /app/scripts/setup-community.sh
+RUN bash /app/scripts/setup-community.sh
+
+RUN bun install
+
+# Copy source code on top of installed deps
+COPY --from=pruner /app/out/full/ .
+
+# ==============================================================================
+# Stage 3: Build API
+# ==============================================================================
+FROM deps AS api-build
+
+# Generate Prisma client (dummy URL — generate doesn't connect to DB)
+WORKDIR /app/apps/api
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" bun run db:generate
+
+# ==============================================================================
+# Stage 4: Build Web
+# ==============================================================================
+FROM deps AS web-build
+
+ENV NEXT_PUBLIC_CLOUD_EDITION=false
+# NEXT_PUBLIC_* values are inlined into the browser bundle at build time, so the
+# public API URL must be passed as a build arg (docker build --build-arg ...).
+ARG NEXT_PUBLIC_API_URL=http://localhost:5001
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+
+# Drop geoip-lite's city databases (~104 MB). /login only needs country lookups,
+# and the library falls back to the country DBs when the city ones are absent.
+RUN find /app -path '*/geoip-lite/data/geoip-city*.dat' -delete
+
+WORKDIR /app/apps/web
+RUN bun run build
+
+# ==============================================================================
+# Stage 5: Production API (minimal)
+# ==============================================================================
+FROM base AS api
+
+WORKDIR /app
+
+COPY --from=api-build /app/apps/api ./apps/api
+COPY --from=api-build /app/node_modules ./node_modules
+
+COPY docker/entrypoint.community.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV CLOUD_EDITION=false
+ENV NODE_ENV=production
+
+EXPOSE 5001
+
+CMD ["/entrypoint.sh"]
+
+# ==============================================================================
+# Stage 6: Production Web (standalone — no full node_modules)
+# ==============================================================================
+FROM oven/bun:1.4.4-slim AS web
+
+WORKDIR /app
+
+# Copy ONLY standalone output (includes minimal node_modules, ~50MB)
+# Do NOT copy full .next/ — it contains multi-GB build cache
+COPY --from=web-build /app/apps/web/.next/standalone ./
+COPY --from=web-build /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=web-build /app/apps/web/public ./apps/web/public
+
+ENV NEXT_PUBLIC_CLOUD_EDITION=false
+ENV NODE_ENV=production
+ENV HOSTNAME=0.0.0.0
+
+EXPOSE 3000
+
+WORKDIR /app/apps/web
+CMD ["bun", "run", "server.js"]

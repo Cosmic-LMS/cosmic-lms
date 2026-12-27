@@ -1,0 +1,6 @@
+export { StudentProfileHeader } from './StudentProfileHeader'
+export { StudentStatsGrid } from './StudentStatsGrid'
+export { EnrollmentsTab } from './EnrollmentsTab'
+export { AssignmentsTab } from './AssignmentsTab'
+export { ActivityTab } from './ActivityTab'
+export { CertificatesTab } from './CertificatesTab'

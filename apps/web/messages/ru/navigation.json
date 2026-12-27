@@ -1,0 +1,23 @@
+{
+  "dashboard": "Главная",
+  "exploreLibrary": "Библиотека",
+  "myCourses": "Мои курсы",
+  "profileStats": "Профиль",
+  "learning": "Обучение",
+  "createCourse": "Создать курс",
+  "teaching": "Преподавание",
+  "courseEditor": "Редактор курсов",
+  "administration": "Администрирование",
+  "schoolSettings": "Настройки школы",
+  "billing": "Биллинг",
+  "homework": "Домашние задания",
+  "reviewAssignments": "Проверка работ",
+  "careerPath": "Карьерный путь",
+  "glossary": "Глоссарий",
+  "enrollments": "Записи студентов",
+  "studentManagement": "Управление студентами",
+  "schoolAnalytics": "Аналитика школы",
+  "feedback": "Обратная связь",
+  "collapseSidebar": "Свернуть меню",
+  "expandSidebar": "Развернуть меню"
+}

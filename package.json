@@ -1,0 +1,38 @@
+{
+  "name": "cosmic-lms",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --filter=!docs",
+    "start": "turbo run start --filter=api --filter=web",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test --filter=!docs && turbo run test:e2e --filter=!docs",
+    "test:unit": "turbo run test:unit --filter=!docs",
+    "test:integration": "turbo run test:integration --filter=!docs",
+    "test:e2e": "turbo run test:e2e --filter=!docs",
+    "test:coverage": "turbo run test:coverage --filter=!docs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "prettier": "^3.9.10",
+    "turbo": "^2.11.10",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "bun@1.4.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "zod": "^4.6.7",
+    "lodash": "^4.18.1",
+    "ip-address": "^10.7.6",
+    "source-map-js": "^1.2.2"
+  }
+}

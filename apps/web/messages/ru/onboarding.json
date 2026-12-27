@@ -1,0 +1,30 @@
+{
+  "checklist": {
+    "title": "Начало работы",
+    "subtitle": "Выполнено {completed} из {total} задач",
+    "dismiss": "Скрыть",
+    "dismissError": "Не удалось скрыть. Попробуйте снова."
+  },
+  "tasks": {
+    "branding": {
+      "title": "Настроить брендинг",
+      "description": "Добавьте название и логотип школы"
+    },
+    "profession": {
+      "title": "Создать профессию",
+      "description": "Направление обучения"
+    },
+    "course": {
+      "title": "Создать курс",
+      "description": "Учебные материалы"
+    },
+    "lesson": {
+      "title": "Добавить урок",
+      "description": "Основа контента"
+    },
+    "students": {
+      "title": "Пригласить студентов",
+      "description": "Поделитесь адресом регистрации (slug)"
+    }
+  }
+}

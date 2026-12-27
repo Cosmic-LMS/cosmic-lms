@@ -1,0 +1,66 @@
+{
+  "title": "Настройка системы",
+  "subtitle": "Инициализация вашего CosmicLMS",
+  "checkingStatus": "Проверка состояния системы...",
+  "status": {
+    "noConnection": {
+      "title": "Ошибка подключения к базе данных",
+      "description": "Проверьте переменную окружения DATABASE_URL"
+    },
+    "noTables": {
+      "title": "База данных не инициализирована",
+      "description": "Необходимо создать таблицы базы данных"
+    },
+    "noTenant": {
+      "title": "Школа не создана",
+      "description": "Инициализируйте школу для продолжения"
+    },
+    "noStaff": {
+      "title": "Готово к регистрации",
+      "description": "Создайте учетную запись администратора"
+    },
+    "ready": {
+      "title": "Система готова",
+      "description": "Ваша LMS полностью настроена"
+    }
+  },
+  "steps": {
+    "database": {
+      "title": "Структура базы данных",
+      "description": "Создание таблиц и индексов"
+    },
+    "school": {
+      "title": "Инициализация школы",
+      "description": "Создание тенанта по умолчанию"
+    },
+    "admin": {
+      "title": "Создание админа",
+      "description": "Регистрация первого администратора"
+    }
+  },
+  "form": {
+    "configureSchool": "Настройте вашу школу",
+    "schoolName": "Название школы",
+    "schoolNamePlaceholder": "Моя школа",
+    "tagline": "Слоган (необязательно)",
+    "taglinePlaceholder": "Учись чему-то новому каждый день"
+  },
+  "buttons": {
+    "retryConnection": "Повторить подключение",
+    "prepareDatabase": "Подготовить базу данных",
+    "initializeSchool": "Инициализировать школу"
+  },
+  "loading": {
+    "creatingDatabase": "Создание структуры базы данных...",
+    "initializingSchool": "Инициализация школы..."
+  },
+  "success": {
+    "databaseCreated": "Структура базы данных успешно создана!",
+    "schoolInitialized": "Школа успешно инициализирована!"
+  },
+  "errors": {
+    "connectionFailed": "Не удается подключиться к базе данных. Проверьте конфигурацию DATABASE_URL.",
+    "migrationFailed": "Ошибка миграции",
+    "initializationFailed": "Ошибка инициализации"
+  }
+}

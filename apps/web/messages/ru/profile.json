@@ -1,0 +1,13 @@
+{
+  "title": "Профиль",
+  "settings": "Настройки",
+  "coursesCompleted": "Курсов завершено",
+  "totalXP": "XP",
+  "lessonsCompleted": "Уроков завершено",
+  "learningHeatmap": "Активность",
+  "less": "Меньше",
+  "more": "Больше",
+  "courseProgress": "Прогресс",
+  "lessonsCount": "{count, plural, one {# урок} few {# урока} many {# уроков} other {# уроков}}",
+  "activeDaysCount": "{count, plural, one {# активный день} few {# активных дня} many {# активных дней} other {# активных дней}}"
+}

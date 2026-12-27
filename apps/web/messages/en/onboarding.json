@@ -1,0 +1,30 @@
+{
+  "checklist": {
+    "title": "Getting Started",
+    "subtitle": "{completed} of {total} tasks completed",
+    "dismiss": "Dismiss",
+    "dismissError": "Failed to dismiss. Please try again."
+  },
+  "tasks": {
+    "branding": {
+      "title": "Set up branding",
+      "description": "Add your school name and logo"
+    },
+    "profession": {
+      "title": "Create a profession",
+      "description": "Learning path category"
+    },
+    "course": {
+      "title": "Create a course",
+      "description": "Course materials"
+    },
+    "lesson": {
+      "title": "Add a lesson",
+      "description": "Content foundation"
+    },
+    "students": {
+      "title": "Invite students",
+      "description": "Share your registration URL (slug)"
+    }
+  }
+}
