@@ -16,9 +16,9 @@
     "test:coverage": "turbo run test:coverage --filter=!docs"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "prettier": "^3.9.10",
-    "turbo": "^2.11.10",
+    "@types/react": "^19.3.4",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "typescript": "^6.0.3"
   },
   "engines": {
