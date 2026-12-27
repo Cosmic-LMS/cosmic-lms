@@ -14,9 +14,9 @@
     "openapi:export": "bun scripts/export-openapi.ts"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.39.3",
+    "@astrojs/starlight": "0.43.4",
     "astro": "6.4.8",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
