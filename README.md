@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="" width="88">
-</picture>
+<img src="docs/images/logo.svg" alt="" width="88">
 
 # Cosmic LMS
 
@@ -16,10 +13,6 @@ review homework against clear criteria and see who needs help.
 [Documentation](https://docs.cosmiclms.app) ·
 [Quick start](#quick-start) ·
 [Hosted version](https://cosmiclms.app)
-
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-6d4aff)](LICENSE)
-![Interface: English and Russian](https://img.shields.io/badge/interface-English%20%7C%20Русский-6d4aff)
-![Self-hosted with Docker](https://img.shields.io/badge/self--hosted-Docker-6d4aff)
 
 </div>
 
